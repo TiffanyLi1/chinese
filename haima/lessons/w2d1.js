@@ -17,13 +17,6 @@ window.LESSON = {
    ["现在", "xiànzài", "now"],
    ["已经", "yǐjīng", "already"]
   ]},
-  {"type": "read-after", "title": "🐕 What color is Xiao Hei?", "lines": [
-   {"zh": "小黑|Xiǎo_Hēi 是|shì 什么|shénme 颜色|yánsè 的|de ？", "en": "What color is Xiao Hei?", "v": "boy"},
-   {"zh": "小黑|Xiǎo_Hēi 是|shì 黑色|hēisè 的|de 。", "en": "Xiao Hei is black.", "v": "grandpa"},
-   {"zh": "它|tā 很|hěn 大|dà ， 也|yě 很|hěn 聪明|cōngming 。", "en": "It's big, and very smart too.", "v": "grandpa"},
-   {"zh": "那|nà 只|zhī 小猫|xiǎomāo 呢|ne ？", "en": "What about that kitten?", "v": "boy"},
-   {"zh": "小猫|xiǎomāo 是|shì 白色|báisè 的|de ， 很|hěn 可爱|kě'ài 。", "en": "The kitten is white. It's very cute.", "v": "grandpa"}
-  ]},
   {"type": "new-words", "intro": "Colors and describing words. Listen, look, and say each one.", "title": "🆕 New words", "items": [
    ["颜色", "yánsè", "color"],
    ["红色", "hóngsè", "red"],
@@ -33,6 +26,21 @@ window.LESSON = {
    ["绿色", "lǜsè", "green"],
    ["可爱", "kě'ài", "cute"],
    ["聪明", "cōngming", "smart"]
+  ]},
+  {"type": "char-study", "title": "🔎 Meet the characters", "cards": [
+   {"hz": "红", "py": "hóng", "en": "red", "kind": "sound", "parts": [{"c": "纟", "role": "meaning", "en": "silk thread", "strokes": [0, 1, 2]}, {"c": "工", "role": "sound", "py": "gōng", "strokes": [3, 4, 5]}], "story": "Long ago silk threads 纟 were dyed bright red. 工 gōng gives the sound → hóng.", "looks": ["江", "经", "工"], "words": [["红色", "hóngsè", "red"]]},
+   {"hz": "黄", "py": "huáng", "en": "yellow", "kind": "picture", "parts": [], "story": "An old drawing of a jade ornament hanging from a belt. Build it from the top — 廿, then 一, then 由 in the middle, and two little legs 八 at the bottom. Think of a scarecrow standing in a field of ripe yellow wheat.", "looks": ["黑", "横", "共"], "words": [["黄色", "huángsè", "yellow"]]},
+   {"hz": "黑", "py": "hēi", "en": "black", "kind": "idea", "parts": [{"c": "灬", "role": "meaning", "en": "fire (4 dots)", "strokes": [8, 9, 10, 11]}], "story": "The four dots 灬 at the bottom are fire. The top is a chimney full of soot. Smoke from the fire turns everything black.", "looks": ["黄", "里", "点"], "words": [["黑色", "hēisè", "black"]]},
+   {"hz": "白", "py": "bái", "en": "white", "kind": "picture", "parts": [], "story": "A short ray of light 丿 on top of the sun 日 — bright light is white. Don't mix it up with 日 (no ray) or 百 (一 on top = hundred).", "looks": ["日", "百", "自"], "words": [["白色", "báisè", "white"]]},
+   {"hz": "色", "py": "sè", "en": "color", "kind": "idea", "parts": [{"c": "⺈", "role": "part", "en": "a person bending", "strokes": [0, 1]}, {"c": "巴", "role": "part", "en": "bā (the 巴 in 爸爸)", "strokes": [2, 3, 4, 5]}], "story": "色 is in every color word — 红色, 黄色, 白色. Top ⺈ looks like a little bent person; bottom is 巴, the same shape as the right side of 爸.", "looks": ["巴", "包", "免"], "words": [["白色", "báisè", "white"], ["红色", "hóngsè", "red"], ["绿色", "lǜsè", "green"]]},
+   {"hz": "绿", "py": "lǜ", "en": "green", "kind": "sound", "parts": [{"c": "纟", "role": "meaning", "en": "silk thread", "strokes": [0, 1, 2]}, {"c": "录", "role": "sound", "py": "lù", "strokes": [3, 4, 5, 6, 7, 8, 9, 10]}], "story": "Silk 纟 again — this time dyed green. 录 lù gives the sound → lǜ. 红 and 绿 are color twins, both with 纟.", "looks": ["红", "录", "级"], "words": [["绿色", "lǜsè", "green"]]}
+  ]},
+  {"type": "read-after", "title": "🐕 What color is Xiao Hei?", "lines": [
+   {"zh": "小黑|Xiǎo_Hēi 是|shì 什么|shénme 颜色|yánsè 的|de ？", "en": "What color is Xiao Hei?", "v": "boy"},
+   {"zh": "小黑|Xiǎo_Hēi 是|shì 黑色|hēisè 的|de 。", "en": "Xiao Hei is black.", "v": "grandpa"},
+   {"zh": "它|tā 很|hěn 大|dà ， 也|yě 很|hěn 聪明|cōngming 。", "en": "It's big, and very smart too.", "v": "grandpa"},
+   {"zh": "那|nà 只|zhī 小猫|xiǎomāo 呢|ne ？", "en": "What about that kitten?", "v": "boy"},
+   {"zh": "小猫|xiǎomāo 是|shì 白色|báisè 的|de ， 很|hěn 可爱|kě'ài 。", "en": "The kitten is white. It's very cute.", "v": "grandpa"}
   ]},
   {"type": "grammar-card", "title": "💪 很 + describing word (no 是!)", "intro": "English: <i>The dog <b>is</b> smart.</i> Chinese: <b>狗很聪明</b> — use 很, not 是.<div class='formula'>who / what + 很 + describing word</div><br>❌ <span class='bad-ex'>狗是聪明。</span> &nbsp; ✅ 狗很聪明。<br>Here 很 doesn't really mean “very” — it just links. <b>是</b> links two nouns: 小黑是狗 (Xiao Hei is a dog).", "outro": "Colors work like nouns: <b>小黑是黑色的</b> (Xiao Hei is black) — 是 + color + 的.", "examples": [
    {"zh": "小黑|Xiǎo_Hēi 很|hěn 聪明|cōngming 。", "en": "Xiao Hei is smart."},
@@ -112,12 +120,12 @@ window.LESSON = {
    ["名字", "míngzi", "name"]
   ]},
   {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
-   ["红", "hóng", "(in 红色 = red)"],
+   ["红", "hóng", "(in 红色 = red)", "纟 silk thread + 工 gōng"],
    ["黄", "huáng", "(in 黄色 = yellow)"],
-   ["黑", "hēi", "(in 黑色 = black)"],
+   ["黑", "hēi", "(in 黑色 = black)", "灬 fire (4 dots)"],
    ["白", "bái", "(in 白色 = white)"],
-   ["色", "sè", "(in 颜色 = color)"],
-   ["绿", "lǜ", "(in 绿色 = green)"]
+   ["色", "sè", "(in 颜色 = color)", "⺈ a person bending + 巴 bā (the 巴 in 爸爸)"],
+   ["绿", "lǜ", "(in 绿色 = green)", "纟 silk thread + 录 lù"]
   ]},
  ]
 };

@@ -17,13 +17,6 @@ window.LESSON = {
    ["胖", "pàng", "fat"],
    ["瘦", "shòu", "thin"]
   ]},
-  {"type": "read-after", "title": "🥚 Breakfast from the farm", "lines": [
-   {"zh": "早上|zǎoshang 我们|wǒmen 吃|chī 鸡蛋|jīdàn ， 喝|hē 牛奶|niúnǎi 。", "en": "In the morning we eat eggs and drink milk.", "v": "boy"},
-   {"zh": "鸡蛋|jīdàn 和|hé 牛奶|niúnǎi 都|dōu 是|shì 农场|nóngchǎng 的|de 。", "en": "The eggs and milk are both from the farm.", "v": "boy"},
-   {"zh": "因为|yīnwèi 鸡|jī 很|hěn 多|duō ， 所以|suǒyǐ 鸡蛋|jīdàn 也|yě 很|hěn 多|duō 。", "en": "Because there are lots of chickens, there are lots of eggs too.", "v": "grandpa"},
-   {"zh": "虽然|suīrán 牛奶|niúnǎi 很|hěn 好喝|hǎohē ， 可是|kěshì 我|wǒ 不|bú 太|tài 喜欢|xǐhuan 。", "en": "Although the milk tastes good, I don't like it much.", "v": "boy"},
-   {"zh": "没关系|méi_guānxi ， 你|nǐ 可以|kěyǐ 吃|chī 苹果|píngguǒ 。", "en": "That's OK, you can eat an apple.", "v": "grandpa"}
-  ]},
   {"type": "new-words", "intro": "Food from the farm, and two connector words. Listen, look, and say each one.", "title": "🆕 New words", "items": [
    ["鸡蛋", "jīdàn", "egg"],
    ["牛奶", "niúnǎi", "milk"],
@@ -33,6 +26,21 @@ window.LESSON = {
    ["可是", "kěshì", "but"],
    ["还是", "háishi", "still; or (in questions)"],
    ["鸟", "niǎo", "bird"]
+  ]},
+  {"type": "char-study", "title": "🔎 Meet the characters", "cards": [
+   {"hz": "鸟", "py": "niǎo", "en": "bird", "kind": "picture", "parts": [], "story": "A bird — the dot is its eye, then the body and tail, and the bottom stroke is its feet. 乌 (crow) has NO eye dot, because a black crow's eye is hard to see!", "looks": ["乌", "马", "岛"], "words": []},
+   {"hz": "鸡", "py": "jī", "en": "chicken", "kind": "sound", "parts": [{"c": "又", "role": "part", "en": "a simple stand-in shape", "strokes": [0, 1]}, {"c": "鸟", "role": "meaning", "en": "bird", "strokes": [2, 3, 4, 5, 6]}], "story": "鸟 tells you it is a bird. 又 is a short, simple shape that replaced a harder part when characters were simplified.", "looks": ["鸟", "对", "鸭"], "words": [["小鸡", "xiǎojī", "chick"], ["鸡蛋", "jīdàn", "egg"]]},
+   {"hz": "蛋", "py": "dàn", "en": "egg", "kind": "sound", "parts": [{"c": "疋", "role": "part", "en": "top part (a sound hint, from 延)", "strokes": [0, 1, 2, 3, 4]}, {"c": "虫", "role": "meaning", "en": "bug / small creature", "strokes": [5, 6, 7, 8, 9, 10]}], "story": "虫 at the bottom means small creatures — eggs come from little animals. 鸡蛋 = chicken egg.", "looks": ["虫", "是", "足"], "words": [["鸡蛋", "jīdàn", "egg"]]},
+   {"hz": "也", "py": "yě", "en": "also; too", "kind": "picture", "parts": [], "story": "也 (also) is a building block. Add 亻 → 他 tā (he), 女 → 她 tā (she), 土 → 地 dì (ground), 氵 → 池 chí (pond). It gives a sound hint to them all.", "looks": ["他", "池", "包"], "words": []},
+   {"hz": "都", "py": "dōu", "en": "all; both", "kind": "sound", "parts": [{"c": "者", "role": "sound", "py": "zhě", "strokes": [0, 1, 2, 3, 4, 5, 6, 7]}, {"c": "阝", "role": "meaning", "en": "city (阝 on the right)", "strokes": [8, 9]}], "story": "阝 on the RIGHT side means a city — 都 also means \"capital city\" (首都). 者 zhě was the sound hint 3,000 years ago; sounds change over time.", "looks": ["者", "部", "那"], "words": []},
+   {"hz": "果", "py": "guǒ", "en": "fruit", "kind": "idea", "parts": [{"c": "田", "role": "part", "en": "fruit (looks like a field)", "strokes": [0, 1, 2, 3]}, {"c": "木", "role": "meaning", "en": "tree", "strokes": [4, 5, 6, 7]}], "story": "Fruit 田 growing on top of a tree 木. 苹果 = apple, 水果 = fruit.", "looks": ["里", "呆", "课"], "words": [["苹果", "píngguǒ", "apple"]]}
+  ]},
+  {"type": "read-after", "title": "🥚 Breakfast from the farm", "lines": [
+   {"zh": "早上|zǎoshang 我们|wǒmen 吃|chī 鸡蛋|jīdàn ， 喝|hē 牛奶|niúnǎi 。", "en": "In the morning we eat eggs and drink milk.", "v": "boy"},
+   {"zh": "鸡蛋|jīdàn 和|hé 牛奶|niúnǎi 都|dōu 是|shì 农场|nóngchǎng 的|de 。", "en": "The eggs and milk are both from the farm.", "v": "boy"},
+   {"zh": "因为|yīnwèi 鸡|jī 很|hěn 多|duō ， 所以|suǒyǐ 鸡蛋|jīdàn 也|yě 很|hěn 多|duō 。", "en": "Because there are lots of chickens, there are lots of eggs too.", "v": "grandpa"},
+   {"zh": "虽然|suīrán 牛奶|niúnǎi 很|hěn 好喝|hǎohē ， 可是|kěshì 我|wǒ 不|bú 太|tài 喜欢|xǐhuan 。", "en": "Although the milk tastes good, I don't like it much.", "v": "boy"},
+   {"zh": "没关系|méi_guānxi ， 你|nǐ 可以|kěyǐ 吃|chī 苹果|píngguǒ 。", "en": "That's OK, you can eat an apple.", "v": "grandpa"}
   ]},
   {"type": "grammar-card", "title": "🔗 Pairs: 因为…所以 · 虽然…但是", "intro": "Chinese connectors come in <b>pairs</b>, and the reason comes <b>first</b>:<div class='formula'>因为 A，所以 B</div> = because A, (so) B<br><div class='formula'>虽然 A，但是 / 可是 B</div> = although A, (but) B<br>English uses only one word (“because”, “although”). Chinese likes both halves.", "examples": [
    {"zh": "因为|yīnwèi 下雨|xiàyǔ ， 所以|suǒyǐ 我们|wǒmen 在|zài 家|jiā 。", "en": "Because it's raining, we're staying home."},
@@ -105,11 +113,11 @@ window.LESSON = {
   ]},
   {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
    ["鸟", "niǎo", "bird"],
-   ["鸡", "jī", "(in 小鸡 = chick)"],
-   ["蛋", "dàn", "(in 鸡蛋 = egg)"],
+   ["鸡", "jī", "(in 小鸡 = chick)", "又 a simple stand-in shape + 鸟 bird"],
+   ["蛋", "dàn", "(in 鸡蛋 = egg)", "疋 top part (a sound hint, from 延) + 虫 bug / small creature"],
    ["也", "yě", "also; too"],
-   ["都", "dōu", "all; both"],
-   ["果", "guǒ", "(in 苹果 = apple)"]
+   ["都", "dōu", "all; both", "者 zhě + 阝 city (阝 on the right)"],
+   ["果", "guǒ", "(in 苹果 = apple)", "田 fruit (looks like a field) + 木 tree"]
   ]},
  ]
 };

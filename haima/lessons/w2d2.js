@@ -17,13 +17,6 @@ window.LESSON = {
    ["可爱", "kě'ài", "cute"],
    ["聪明", "cōngming", "smart"]
   ]},
-  {"type": "read-after", "title": "🐑 Long wool, short wool", "lines": [
-   {"zh": "爷爷|yéye ， 这|zhè 只|zhī 羊|yáng 的|de 毛|máo 很|hěn 长|cháng 。", "en": "Grandpa, this sheep's wool is long.", "v": "boy"},
-   {"zh": "对|duì ， 它|tā 是|shì 一|yì 只|zhī 大|dà 羊|yáng 。", "en": "Right, it's a big sheep.", "v": "grandpa"},
-   {"zh": "那|nà 只|zhī 小|xiǎo 羊|yáng 没有|méiyǒu 长|cháng 毛|máo 。", "en": "That little sheep doesn't have long wool.", "v": "boy"},
-   {"zh": "小|xiǎo 羊|yáng 的|de 毛|máo 很|hěn 短|duǎn ， 耳朵|ěrduo 也|yě 很|hěn 小|xiǎo 。", "en": "The lamb's wool is short, and its ears are small too.", "v": "grandpa"},
-   {"zh": "它|tā 的|de 眼睛|yǎnjing 真|zhēn 大|dà ！", "en": "Its eyes are so big!", "v": "boy"}
-  ]},
   {"type": "new-words", "intro": "Describing animals. Listen, look, and say each one.", "title": "🆕 New words", "items": [
    ["长", "cháng", "long"],
    ["短", "duǎn", "short (length)"],
@@ -33,6 +26,21 @@ window.LESSON = {
    ["眼睛", "yǎnjing", "eye"],
    ["胖", "pàng", "fat"],
    ["瘦", "shòu", "thin"]
+  ]},
+  {"type": "char-study", "title": "🔎 Meet the characters", "cards": [
+   {"hz": "长", "py": "cháng", "en": "long", "kind": "picture", "parts": [], "story": "The old form showed an old man with long, long hair. So 长 means long (cháng) — and also \"grow\" (zhǎng), because hair grows long.", "looks": ["张", "头", "失"], "words": []},
+   {"hz": "短", "py": "duǎn", "en": "short (length)", "kind": "sound", "parts": [{"c": "矢", "role": "meaning", "en": "arrow", "strokes": [0, 1, 2, 3, 4]}, {"c": "豆", "role": "sound", "py": "dòu", "strokes": [5, 6, 7, 8, 9, 10, 11]}], "story": "Long ago people measured short things with an arrow 矢. 豆 dòu (bean) is the sound hint → duǎn. Short like a bean!", "looks": ["豆", "知", "矮"], "words": []},
+   {"hz": "毛", "py": "máo", "en": "fur, hair, wool", "kind": "picture", "parts": [], "story": "A drawing of a feather or a tuft of fur. Careful with 手 (hand) — 毛's last stroke curls to the right like a tail; 手 ends with a hook to the left.", "looks": ["手", "千", "屯"], "words": [["羊毛", "yángmáo", "wool"]]},
+   {"hz": "没", "py": "méi", "en": "not (have); didn't", "kind": "sound", "parts": [{"c": "氵", "role": "meaning", "en": "water", "strokes": [0, 1, 2]}, {"c": "殳", "role": "part", "en": "a hand with a tool", "strokes": [3, 4, 5, 6]}], "story": "没 first meant \"to sink under the water\" 氵. Something that sank is gone — so 没有 means \"don't have / didn't\".", "looks": ["汉", "设", "投"], "words": [["没有", "méiyǒu", "not have; there isn't"]]},
+   {"hz": "耳", "py": "ěr", "en": "ear", "kind": "picture", "parts": [], "story": "A drawing of an ear — look at the outside curve and the lines inside. 耳朵 = ear. It is also the meaning part of 听 in its old form and of 聪 (smart = good ears!).", "looks": ["目", "且", "取"], "words": [["耳朵", "ěrduo", "ear"]]},
+   {"hz": "眼", "py": "yǎn", "en": "eye", "kind": "sound", "parts": [{"c": "目", "role": "meaning", "en": "eye", "strokes": [0, 1, 2, 3, 4]}, {"c": "艮", "role": "sound", "py": "gěn", "strokes": [5, 6, 7, 8, 9, 10]}], "story": "目 is an eye turned on its side. 艮 gěn is the sound hint (close to yǎn). The same 艮 is in 很 hěn and 跟 gēn — so look at the left side!", "looks": ["很", "跟", "睛"], "words": [["眼睛", "yǎnjing", "eye"]]}
+  ]},
+  {"type": "read-after", "title": "🐑 Long wool, short wool", "lines": [
+   {"zh": "爷爷|yéye ， 这|zhè 只|zhī 羊|yáng 的|de 毛|máo 很|hěn 长|cháng 。", "en": "Grandpa, this sheep's wool is long.", "v": "boy"},
+   {"zh": "对|duì ， 它|tā 是|shì 一|yì 只|zhī 大|dà 羊|yáng 。", "en": "Right, it's a big sheep.", "v": "grandpa"},
+   {"zh": "那|nà 只|zhī 小|xiǎo 羊|yáng 没有|méiyǒu 长|cháng 毛|máo 。", "en": "That little sheep doesn't have long wool.", "v": "boy"},
+   {"zh": "小|xiǎo 羊|yáng 的|de 毛|máo 很|hěn 短|duǎn ， 耳朵|ěrduo 也|yě 很|hěn 小|xiǎo 。", "en": "The lamb's wool is short, and its ears are small too.", "v": "grandpa"},
+   {"zh": "它|tā 的|de 眼睛|yǎnjing 真|zhēn 大|dà ！", "en": "Its eyes are so big!", "v": "boy"}
   ]},
   {"type": "grammar-card", "title": "🚫 不 vs 没(有)", "intro": "<b>不 bù</b> = not — for now, the future, habits and likes: 我不喜欢 · 我明天不去.<br><b>没(有) méi(yǒu)</b> = didn't (past) / don't have: 我昨天没去 · 我没有狗.<br>❌ <span class='bad-ex'>我昨天不去。</span> ✅ 我昨天没去。 &nbsp; ❌ <span class='bad-ex'>我不有狗。</span> ✅ 我没有狗。", "examples": [
    {"zh": "我|wǒ 不|bù 喜欢|xǐhuan 牛奶|niúnǎi 。", "en": "I don't like milk.", "note": "likes → 不"},
@@ -123,11 +131,11 @@ window.LESSON = {
   ]},
   {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
    ["长", "cháng", "long"],
-   ["短", "duǎn", "short (length)"],
+   ["短", "duǎn", "short (length)", "矢 arrow + 豆 dòu"],
    ["毛", "máo", "fur, hair, wool"],
-   ["没", "méi", "(in 没有 = not have; there isn't)"],
+   ["没", "méi", "(in 没有 = not have; there isn't)", "氵 water + 殳 a hand with a tool"],
    ["耳", "ěr", "(in 耳朵 = ear)"],
-   ["眼", "yǎn", "(in 眼睛 = eye)"]
+   ["眼", "yǎn", "(in 眼睛 = eye)", "目 eye + 艮 gěn"]
   ]},
  ]
 };

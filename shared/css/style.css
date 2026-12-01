@@ -191,3 +191,38 @@ table.mw td:first-child { font-family: var(--zh); font-size: 24px; white-space: 
 
 /* fill in the blank */
 .blank { display: inline-block; min-width: 1.6em; border-bottom: 3px solid var(--gold); text-align: center; color: var(--gold); margin: 0 4px; }
+
+/* live mic level while listening */
+.micmeter { display: block; width: 180px; max-width: 80%; height: 8px; margin: 8px auto 0; background: var(--line); border-radius: 4px; overflow: hidden; }
+.rowctl .micmeter { display: inline-block; vertical-align: middle; width: 100px; margin: 0 8px; }
+.micbar { display: block; height: 100%; width: 0; background: var(--green); transition: width .06s linear; }
+
+/* char-study card */
+.charhead { display: flex; gap: 20px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.charpic { width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.charpic .bigchar { margin: 0; }
+.colorchar { width: 160px; height: 160px; }
+.colorchar .stroke.plain { fill: var(--ink); }
+.colorchar .stroke.meaning { fill: var(--green); }
+.colorchar .stroke.sound { fill: var(--sky); }
+.colorchar .stroke.part { fill: var(--gold); }
+.charinfo { min-width: 200px; }
+.charinfo .py.big { font-size: 30px; }
+.charinfo .kind { margin-top: 8px; }
+.parts { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 16px 0 8px; }
+.parts .plus { font-size: 28px; color: var(--muted); }
+.ptile { text-align: center; border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; min-width: 110px; background: #fff; }
+.ptile .pc { font-family: var(--zh); font-size: 46px; line-height: 1.1; }
+.ptile .prole { font-size: 14px; font-weight: 600; }
+.ptile .pmean { font-size: 15px; }
+.ptile.meaning { border-color: var(--green); } .ptile.meaning .pc, .ptile.meaning .prole { color: var(--green); }
+.ptile.sound { border-color: var(--sky); } .ptile.sound .pc, .ptile.sound .prole { color: var(--sky); }
+.ptile.part { border-color: var(--gold); } .ptile.part .pc, .ptile.part .prole { color: #9a7413; }
+.story { background: var(--green-soft); border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 17px; line-height: 1.6; }
+.cwords { margin: 10px 0; }
+.cword { margin: 4px 0; }
+.strokerow { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+.strokerow .btn { display: block; margin: 6px 0; }
+.zhchoice { font-family: var(--zh); font-size: 44px; }
+.choices.grid .btn.choice:has(.zhchoice) { text-align: center; }
+.wparts { font-size: 13px; color: var(--sky); margin-top: 2px; }

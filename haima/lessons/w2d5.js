@@ -17,13 +17,6 @@ window.LESSON = {
    ["已经", "yǐjīng", "already"],
    ["但是", "dànshì", "but"]
   ]},
-  {"type": "read-after", "title": "🏠 Who lives on the farm?", "lines": [
-   {"zh": "爷爷|yéye 和|hé 奶奶|nǎinai 住|zhù 在|zài 农场|nóngchǎng 。", "en": "Grandpa and Grandma live on the farm.", "v": "boy"},
-   {"zh": "他们|tāmen 每天|měitiān 都|dōu 很|hěn 忙|máng 。", "en": "They're busy every day.", "v": "boy"},
-   {"zh": "早上|zǎoshang 爷爷|yéye 先|xiān 喂|wèi 鸡|jī ， 然后|ránhòu 去|qù 菜园|càiyuán 。", "en": "In the morning Grandpa first feeds the chickens, then goes to the vegetable garden.", "v": "boy"},
-   {"zh": "我|wǒ 周末|zhōumò 去|qù 帮|bāng 他们|tāmen 。", "en": "On weekends I go help them.", "v": "boy"},
-   {"zh": "晚上|wǎnshang 我们|wǒmen 一起|yìqǐ 休息|xiūxi 。", "en": "In the evening we all rest together.", "v": "grandpa"}
-  ]},
   {"type": "new-words", "intro": "People and daily life. Listen, look, and say each one. Spot the 亻!", "title": "🆕 New words", "items": [
    ["他们", "tāmen", "they"],
    ["住", "zhù", "to live (somewhere)"],
@@ -33,6 +26,21 @@ window.LESSON = {
    ["帮", "bāng", "to help"],
    ["先", "xiān", "first"],
    ["然后", "ránhòu", "then, after that"]
+  ]},
+  {"type": "char-study", "title": "🔎 Meet the characters", "cards": [
+   {"hz": "他", "py": "tā", "en": "he; him", "kind": "sound", "parts": [{"c": "亻", "role": "meaning", "en": "person", "strokes": [0, 1]}, {"c": "也", "role": "sound", "py": "yě", "strokes": [2, 3, 4]}], "story": "亻 = a person. 也 gives a sound hint. 他 = he; with 女 instead it is 她 = she (same sound tā).", "looks": ["她", "地", "也"], "words": [["他们", "tāmen", "they"]]},
+   {"hz": "们", "py": "men", "en": "more than one person (我们 = we)", "kind": "sound", "parts": [{"c": "亻", "role": "meaning", "en": "person", "strokes": [0, 1]}, {"c": "门", "role": "sound", "py": "mén", "strokes": [2, 3, 4]}], "story": "People 亻 + 门 mén (door) for the sound → men. Put 们 after a person word for \"more than one\" — 我们, 他们.", "looks": ["门", "问", "闪"], "words": [["他们", "tāmen", "they"]]},
+   {"hz": "住", "py": "zhù", "en": "to live (somewhere)", "kind": "sound", "parts": [{"c": "亻", "role": "meaning", "en": "person", "strokes": [0, 1]}, {"c": "主", "role": "sound", "py": "zhǔ", "strokes": [2, 3, 4, 5, 6]}], "story": "A person 亻 who is the master 主 of the house lives there. 主 zhǔ gives the sound → zhù. Careful — 往 (go toward) has 彳, not 亻.", "looks": ["主", "往", "注"], "words": []},
+   {"hz": "做", "py": "zuò", "en": "to do, to make", "kind": "idea", "parts": [{"c": "亻", "role": "meaning", "en": "person", "strokes": [0, 1]}, {"c": "故", "role": "part", "en": "故 gù: make something happen", "strokes": [2, 3, 4, 5, 6, 7, 8, 9, 10]}], "story": "A person 亻 making things happen 故 → 做 = to do, to make (做饭 = cook). 作 zuò sounds the same but is a different character.", "looks": ["作", "故", "放"], "words": []},
+   {"hz": "休", "py": "xiū", "en": "rest", "kind": "idea", "parts": [{"c": "亻", "role": "meaning", "en": "person", "strokes": [0, 1]}, {"c": "木", "role": "meaning", "en": "tree", "strokes": [2, 3, 4, 5]}], "story": "A person 亻 leaning against a tree 木 — taking a rest! 休息 = to rest. Careful — 体 has 本 (a tree with a line), not 木.", "looks": ["体", "林", "什"], "words": [["休息", "xiūxi", "to rest"]]},
+   {"hz": "先", "py": "xiān", "en": "first", "kind": "idea", "parts": [], "story": "The top is an old drawing of a foot stepping forward; the bottom 儿 is a person's legs. One foot ahead of the person = first. 先…然后… = first… then…", "looks": ["生", "洗", "光"], "words": []}
+  ]},
+  {"type": "read-after", "title": "🏠 Who lives on the farm?", "lines": [
+   {"zh": "爷爷|yéye 和|hé 奶奶|nǎinai 住|zhù 在|zài 农场|nóngchǎng 。", "en": "Grandpa and Grandma live on the farm.", "v": "boy"},
+   {"zh": "他们|tāmen 每天|měitiān 都|dōu 很|hěn 忙|máng 。", "en": "They're busy every day.", "v": "boy"},
+   {"zh": "早上|zǎoshang 爷爷|yéye 先|xiān 喂|wèi 鸡|jī ， 然后|ránhòu 去|qù 菜园|càiyuán 。", "en": "In the morning Grandpa first feeds the chickens, then goes to the vegetable garden.", "v": "boy"},
+   {"zh": "我|wǒ 周末|zhōumò 去|qù 帮|bāng 他们|tāmen 。", "en": "On weekends I go help them.", "v": "boy"},
+   {"zh": "晚上|wǎnshang 我们|wǒmen 一起|yìqǐ 休息|xiūxi 。", "en": "In the evening we all rest together.", "v": "grandpa"}
   ]},
   {"type": "grammar-card", "title": "🔍 Radical 亻 = person", "intro": "<div class='radgrid'><div><b>亻</b>person (standing)<br><span>你他们住休做</span></div></div>休 (rest) = a person leaning on a tree 🌳.", "examples": [
    {"zh": "他们|tāmen", "en": "they — both have 亻"},
@@ -94,11 +102,11 @@ window.LESSON = {
    ["医生", "yīshēng", "doctor"]
   ]},
   {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
-   ["他", "tā", "(in 他们 = they)"],
-   ["们", "men", ""],
-   ["住", "zhù", "to live (somewhere)"],
-   ["做", "zuò", "to do, to make"],
-   ["休", "xiū", "(in 休息 = to rest)"],
+   ["他", "tā", "(in 他们 = they)", "亻 person + 也 yě"],
+   ["们", "men", "", "亻 person + 门 mén"],
+   ["住", "zhù", "to live (somewhere)", "亻 person + 主 zhǔ"],
+   ["做", "zuò", "to do, to make", "亻 person + 故 故 gù: make something happen"],
+   ["休", "xiū", "(in 休息 = to rest)", "亻 person + 木 tree"],
    ["先", "xiān", "first"]
   ]},
  ]

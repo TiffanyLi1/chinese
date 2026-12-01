@@ -37,6 +37,7 @@
 <script src="lessons/catalog.js"></script>
 <script>
 const results = Store.get('results', {});
+const progress = Store.get('progress', {});
 
 // stats
 const done = Object.keys(results).length;
@@ -64,6 +65,7 @@ for (const w of CATALOG) {
       h('span', { class: 'dname' }, `${d.name} · ${d.title}`, h('small', null, d.sub)),
       r ? h('span', { class: 'badge' }, r.score != null ? `✓ ${r.score}%` : '✓ done')
         : !d.ready ? h('span', { class: 'muted' }, 'coming soon')
+        : progress[d.id] ? h('span', { class: 'badge' }, `⏸ Continue (part ${progress[d.id].i + 1})`)
         : cls.includes('today') ? h('span', { class: 'badge' }, '▶ Today') : null));
   }
   weeks.append(box);

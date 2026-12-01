@@ -17,13 +17,6 @@ window.LESSON = {
    ["鸟", "niǎo", "bird"],
    ["羊毛", "yángmáo", "wool"]
   ]},
-  {"type": "read-after", "title": "🌲 Where is Xiao Hei?", "lines": [
-   {"zh": "小黑|Xiǎo_Hēi 在|zài 哪儿|nǎr ？", "en": "Where is Xiao Hei?", "v": "boy"},
-   {"zh": "它|tā 在|zài 树|shù 下面|xiàmian 吗|ma ？", "en": "Is it under the tree?", "v": "boy"},
-   {"zh": "不|bú 在|zài 。 它|tā 去|qù 森林|sēnlín 了|le 。", "en": "No. It went to the forest.", "v": "grandpa"},
-   {"zh": "森林|sēnlín 里|lǐ 怎么样|zěnmeyàng ？", "en": "What's it like in the forest?", "v": "boy"},
-   {"zh": "森林|sēnlín 里|lǐ 有|yǒu 很多|hěn_duō 树|shù 。 你|nǐ 想|xiǎng 去|qù 吗|ma ？", "en": "There are lots of trees in the forest. Do you want to go?", "v": "grandpa"}
-  ]},
   {"type": "new-words", "intro": "Question words and the forest. Listen, look, and say each one.", "title": "🆕 New words", "items": [
    ["谁", "shéi", "who"],
    ["哪儿", "nǎr", "where"],
@@ -33,6 +26,21 @@ window.LESSON = {
    ["树", "shù", "tree"],
    ["森林", "sēnlín", "forest"],
    ["木头", "mùtou", "wood"]
+  ]},
+  {"type": "char-study", "title": "🔎 Meet the characters", "cards": [
+   {"hz": "吗", "py": "ma", "en": "(yes/no question word at the end)", "kind": "sound", "parts": [{"c": "口", "role": "meaning", "en": "mouth (a talking word)", "strokes": [0, 1, 2]}, {"c": "马", "role": "sound", "py": "mǎ", "strokes": [3, 4, 5]}], "story": "口 means it is a talking word — the question sound at the end of a sentence. 马 mǎ gives the sound, just like in 妈 mā and your name 海马!", "looks": ["妈", "马", "码"], "words": []},
+   {"hz": "呢", "py": "ne", "en": "(and you? / what about…?)", "kind": "sound", "parts": [{"c": "口", "role": "meaning", "en": "mouth (a talking word)", "strokes": [0, 1, 2]}, {"c": "尼", "role": "sound", "py": "ní", "strokes": [3, 4, 5, 6, 7]}], "story": "Another talking word with 口. 尼 ní gives the sound → ne. 你呢？ = and you?", "looks": ["泥", "尼", "呀"], "words": []},
+   {"hz": "谁", "py": "shéi", "en": "who", "kind": "sound", "parts": [{"c": "讠", "role": "meaning", "en": "speech / words", "strokes": [0, 1]}, {"c": "隹", "role": "sound", "py": "zhuī", "strokes": [2, 3, 4, 5, 6, 7, 8, 9]}], "story": "讠 means speaking — you ask \"who?\" with words. 隹 is an old picture of a short-tailed bird; it gives the sound hint.", "looks": ["难", "准", "说"], "words": []},
+   {"hz": "哪", "py": "nǎ", "en": "which? where?", "kind": "sound", "parts": [{"c": "口", "role": "meaning", "en": "mouth (a question word)", "strokes": [0, 1, 2]}, {"c": "那", "role": "sound", "py": "nà", "strokes": [3, 4, 5, 6, 7, 8]}], "story": "那 nà = that. Add a mouth 口 and it becomes a question — 哪 nǎ = which? where? (哪儿). With 口 = asking; without 口 = pointing.", "looks": ["那", "都", "吗"], "words": [["哪儿", "nǎr", "where"]]},
+   {"hz": "树", "py": "shù", "en": "tree", "kind": "sound", "parts": [{"c": "木", "role": "meaning", "en": "tree / wood", "strokes": [0, 1, 2, 3]}, {"c": "对", "role": "part", "en": "the 对 in 对不起", "strokes": [4, 5, 6, 7, 8]}], "story": "木 on the left tells you it is about trees. The right side is 对 (as in 对不起). 树 = a tree, 树林 = woods.", "looks": ["对", "林", "村"], "words": []},
+   {"hz": "木", "py": "mù", "en": "wood; tree", "kind": "picture", "parts": [], "story": "A tree — the 一 is the branches, the 丨 is the trunk, and the two strokes at the bottom are the roots. Two trees 林 = woods, three trees 森 = forest!", "looks": ["本", "术", "禾"], "words": [["木头", "mùtou", "wood"]]}
+  ]},
+  {"type": "read-after", "title": "🌲 Where is Xiao Hei?", "lines": [
+   {"zh": "小黑|Xiǎo_Hēi 在|zài 哪儿|nǎr ？", "en": "Where is Xiao Hei?", "v": "boy"},
+   {"zh": "它|tā 在|zài 树|shù 下面|xiàmian 吗|ma ？", "en": "Is it under the tree?", "v": "boy"},
+   {"zh": "不|bú 在|zài 。 它|tā 去|qù 森林|sēnlín 了|le 。", "en": "No. It went to the forest.", "v": "grandpa"},
+   {"zh": "森林|sēnlín 里|lǐ 怎么样|zěnmeyàng ？", "en": "What's it like in the forest?", "v": "boy"},
+   {"zh": "森林|sēnlín 里|lǐ 有|yǒu 很多|hěn_duō 树|shù 。 你|nǐ 想|xiǎng 去|qù 吗|ma ？", "en": "There are lots of trees in the forest. Do you want to go?", "v": "grandpa"}
   ]},
   {"type": "grammar-card", "title": "❓ Questions: don't move anything!", "intro": "English moves words to ask: <i>You are going there → <b>Where are</b> you going?</i><br>Chinese <b>doesn't move anything</b>. Put the question word exactly where the answer goes:<div class='formula'>你去哪儿？ → 我去河边。</div><br>Yes/no question: add <b>吗</b> at the end. “What about…?”: <b>呢</b>. A or B: <b>还是</b>. Or ask <b>A不A</b>: 去不去?", "examples": [
    {"zh": "你|nǐ 去|qù 哪儿|nǎr ？", "en": "Where are you going?", "note": "Answer: 我去河边。 — same order"},
@@ -99,11 +107,11 @@ window.LESSON = {
    ["中国", "Zhōngguó", "China"]
   ]},
   {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
-   ["吗", "ma", "(yes/no question word)"],
-   ["呢", "ne", "(what about…?)"],
-   ["谁", "shéi", "who"],
-   ["哪", "nǎ", "(in 哪儿 = where)"],
-   ["树", "shù", "tree"],
+   ["吗", "ma", "(yes/no question word)", "口 mouth (a talking word) + 马 mǎ"],
+   ["呢", "ne", "(what about…?)", "口 mouth (a talking word) + 尼 ní"],
+   ["谁", "shéi", "who", "讠 speech / words + 隹 zhuī"],
+   ["哪", "nǎ", "(in 哪儿 = where)", "口 mouth (a question word) + 那 nà"],
+   ["树", "shù", "tree", "木 tree / wood + 对 the 对 in 对不起"],
    ["木", "mù", "(in 木头 = wood)"]
   ]},
  ]

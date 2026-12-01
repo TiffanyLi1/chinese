@@ -68,12 +68,26 @@ window.LESSON = {
   {"type": "free-write", "title": "✍️ Writing", "intro": "Type a short paragraph (3 sentences or more). Use the Chinese keyboard (Ctrl + Space).", "items": [
    {"q": "给|gěi 你|nǐ 的|de 新|xīn 朋友|péngyou 写|xiě 几|jǐ 句|jù 话|huà ， 介绍|jièshào 一下|yíxià 你|nǐ 的|de 家|jiā 和|hé 你|nǐ 的|de 动物|dòngwù 。", "en": "Write a few sentences to a new friend about your family and your animals.", "hint": "我|wǒ 家|jiā 有|yǒu … 口|kǒu 人|rén 。 我|wǒ 喜欢|xǐhuan …", "need": ["家"], "min": 20}
   ]},
+  {"type": "char-study", "spotOnly": true, "title": "🔍 Spot it (Days 1–2 characters)", "cards": [
+   {"hz": "红", "py": "hóng", "en": "red", "kind": "sound", "parts": [{"c": "纟", "role": "meaning", "en": "silk thread", "strokes": [0, 1, 2]}, {"c": "工", "role": "sound", "py": "gōng", "strokes": [3, 4, 5]}], "story": "Long ago silk threads 纟 were dyed bright red. 工 gōng gives the sound → hóng.", "looks": ["江", "经", "工"], "words": [["红色", "hóngsè", "red"]]},
+   {"hz": "黄", "py": "huáng", "en": "yellow", "kind": "picture", "parts": [], "story": "An old drawing of a jade ornament hanging from a belt. Build it from the top — 廿, then 一, then 由 in the middle, and two little legs 八 at the bottom. Think of a scarecrow standing in a field of ripe yellow wheat.", "looks": ["黑", "横", "共"], "words": [["黄色", "huángsè", "yellow"]]},
+   {"hz": "黑", "py": "hēi", "en": "black", "kind": "idea", "parts": [{"c": "灬", "role": "meaning", "en": "fire (4 dots)", "strokes": [8, 9, 10, 11]}], "story": "The four dots 灬 at the bottom are fire. The top is a chimney full of soot. Smoke from the fire turns everything black.", "looks": ["黄", "里", "点"], "words": [["黑色", "hēisè", "black"]]},
+   {"hz": "白", "py": "bái", "en": "white", "kind": "picture", "parts": [], "story": "A short ray of light 丿 on top of the sun 日 — bright light is white. Don't mix it up with 日 (no ray) or 百 (一 on top = hundred).", "looks": ["日", "百", "自"], "words": [["白色", "báisè", "white"]]},
+   {"hz": "色", "py": "sè", "en": "color", "kind": "idea", "parts": [{"c": "⺈", "role": "part", "en": "a person bending", "strokes": [0, 1]}, {"c": "巴", "role": "part", "en": "bā (the 巴 in 爸爸)", "strokes": [2, 3, 4, 5]}], "story": "色 is in every color word — 红色, 黄色, 白色. Top ⺈ looks like a little bent person; bottom is 巴, the same shape as the right side of 爸.", "looks": ["巴", "包", "免"], "words": [["白色", "báisè", "white"], ["红色", "hóngsè", "red"], ["绿色", "lǜsè", "green"]]},
+   {"hz": "绿", "py": "lǜ", "en": "green", "kind": "sound", "parts": [{"c": "纟", "role": "meaning", "en": "silk thread", "strokes": [0, 1, 2]}, {"c": "录", "role": "sound", "py": "lù", "strokes": [3, 4, 5, 6, 7, 8, 9, 10]}], "story": "Silk 纟 again — this time dyed green. 录 lù gives the sound → lǜ. 红 and 绿 are color twins, both with 纟.", "looks": ["红", "录", "级"], "words": [["绿色", "lǜsè", "green"]]},
+   {"hz": "长", "py": "cháng", "en": "long", "kind": "picture", "parts": [], "story": "The old form showed an old man with long, long hair. So 长 means long (cháng) — and also \"grow\" (zhǎng), because hair grows long.", "looks": ["张", "头", "失"], "words": []},
+   {"hz": "短", "py": "duǎn", "en": "short (length)", "kind": "sound", "parts": [{"c": "矢", "role": "meaning", "en": "arrow", "strokes": [0, 1, 2, 3, 4]}, {"c": "豆", "role": "sound", "py": "dòu", "strokes": [5, 6, 7, 8, 9, 10, 11]}], "story": "Long ago people measured short things with an arrow 矢. 豆 dòu (bean) is the sound hint → duǎn. Short like a bean!", "looks": ["豆", "知", "矮"], "words": []},
+   {"hz": "毛", "py": "máo", "en": "fur, hair, wool", "kind": "picture", "parts": [], "story": "A drawing of a feather or a tuft of fur. Careful with 手 (hand) — 毛's last stroke curls to the right like a tail; 手 ends with a hook to the left.", "looks": ["手", "千", "屯"], "words": [["羊毛", "yángmáo", "wool"]]},
+   {"hz": "没", "py": "méi", "en": "not (have); didn't", "kind": "sound", "parts": [{"c": "氵", "role": "meaning", "en": "water", "strokes": [0, 1, 2]}, {"c": "殳", "role": "part", "en": "a hand with a tool", "strokes": [3, 4, 5, 6]}], "story": "没 first meant \"to sink under the water\" 氵. Something that sank is gone — so 没有 means \"don't have / didn't\".", "looks": ["汉", "设", "投"], "words": [["没有", "méiyǒu", "not have; there isn't"]]},
+   {"hz": "耳", "py": "ěr", "en": "ear", "kind": "picture", "parts": [], "story": "A drawing of an ear — look at the outside curve and the lines inside. 耳朵 = ear. It is also the meaning part of 听 in its old form and of 聪 (smart = good ears!).", "looks": ["目", "且", "取"], "words": [["耳朵", "ěrduo", "ear"]]},
+   {"hz": "眼", "py": "yǎn", "en": "eye", "kind": "sound", "parts": [{"c": "目", "role": "meaning", "en": "eye", "strokes": [0, 1, 2, 3, 4]}, {"c": "艮", "role": "sound", "py": "gěn", "strokes": [5, 6, 7, 8, 9, 10]}], "story": "目 is an eye turned on its side. 艮 gěn is the sound hint (close to yǎn). The same 艮 is in 很 hěn and 跟 gēn — so look at the left side!", "looks": ["很", "跟", "睛"], "words": [["眼睛", "yǎnjing", "eye"]]}
+  ]},
   {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
-   ["红", "hóng", "(in 红色 = red)"],
+   ["红", "hóng", "(in 红色 = red)", "纟 silk thread + 工 gōng"],
    ["毛", "máo", "fur, hair, wool"],
-   ["鸡", "jī", "(in 小鸡 = chick)"],
-   ["谁", "shéi", "who"],
-   ["住", "zhù", "to live (somewhere)"]
+   ["鸡", "jī", "(in 小鸡 = chick)", "又 a simple stand-in shape + 鸟 bird"],
+   ["谁", "shéi", "who", "讠 speech / words + 隹 zhuī"],
+   ["住", "zhù", "to live (somewhere)", "亻 person + 主 zhǔ"]
   ]},
  ]
 };

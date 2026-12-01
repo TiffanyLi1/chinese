@@ -54,22 +54,41 @@ function askChoice(parent, labels, correctIdx, { idk = true, grid = false, onRev
 }
 
 // Mic button + result area. Resolves with grade object when he has a result (or skip).
+// Listen with a live mic: the button says "Get ready…" until Chrome is really listening, then "🔴 Speak now",
+// and a green bar shows the mic level so he can see it hears him.
+async function listenOn(btn, { long = false } = {}) {
+  const label = btn.textContent;
+  const bar = h('span', { class: 'micbar' }), meter = h('div', { class: 'micmeter' }, bar);
+  btn.after(meter);
+  btn.classList.add('on'); btn.textContent = '⏳ Get ready…';
+  Voice.stop();
+  const r = await Ear.listen(long ? 45000 : 12000, long, {
+    onReady: () => { btn.textContent = long ? '🔴 Speak now… (click when you finish)' : '🔴 Speak now…'; },
+    onLevel: v => { bar.style.width = Math.round(v * 100) + '%'; },
+  });
+  meter.remove();
+  btn.classList.remove('on'); btn.textContent = label;
+  return r;
+}
+
 function micButton(parent, { label = '🎤 Click and speak', onResult, long = false }) {
   const status = h('div', { class: 'micstatus' });
   const btn = h('button', { class: 'btn mic big' }, label);
   let listening = false;
   btn.onclick = async () => {
     if (listening) { Ear.stop(); return; }
-    listening = true; btn.classList.add('on'); btn.textContent = '⏺ Listening… (click when done)';
+    listening = true;
     status.textContent = '';
-    Voice.stop();
-    const r = await Ear.listen(long ? 45000 : 10000, long);
-    listening = false; btn.classList.remove('on'); btn.textContent = '🎤 Try again';
+    const r = await listenOn(btn, { long });
+    listening = false; btn.textContent = '🎤 Try again';
     onResult(r, status);
   };
   parent.append(h('div', { class: 'microw' }, btn), status);
   return btn;
 }
+
+// Errors where he did try (mic heard sound) count as an attempt, so he is never stuck repeating forever.
+const triedAnyway = r => r.error === 'unclear' || (r.error === 'no-speech' && r.loud);
 
 function playbackBtn(url) {
   if (!url) return null;
@@ -118,20 +137,21 @@ STEPS['read-after'] = async (st) => {
     if (!Ear.supported) { mic.hidden = true; status.append(h('div', { class: 'tip' }, EAR_ERRORS.unsupported)); row.reads = need; }
     mic.onclick = async () => {
       if (busy) { Ear.stop(); return; }
-      busy = true; mic.classList.add('on'); mic.textContent = '⏺ Listening… (click when done)';
-      Voice.stop();
-      const r = await Ear.listen();
-      busy = false; mic.classList.remove('on'); mic.textContent = '🎤 Read';
+      busy = true;
+      const r = await listenOn(mic);
+      busy = false;
       status.innerHTML = '';
-      if (r.error) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); return; }
+      if (r.error && !triedAnyway(r)) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); return; }
       row.tries++;
       const g = gradeSpeech(line.zh, r.alts);
-      // A real attempt counts; after 4 tries we let him move on but note it.
-      const counts = g.pass || g.sim >= 0.6 || row.tries >= 4;
+      // A real attempt counts; after 3 tries we let him move on but note it.
+      const counts = g.pass || g.sim >= 0.6 || row.tries >= 3;
       if (counts && row.reads < need) row.reads++;
-      if (!g.pass && g.sim < 0.6 && row.tries >= 4) row.struggled = true;
-      row.log.push(`"${g.heard}"${g.pass ? ' ✅' : ` 🟠${Math.round(g.sim * 100)}%`}`);
-      status.append(h('div', { class: 'heardrow' }, renderMarks(line.zh, g.marks), ' ', playbackBtn(r.audioUrl)),
+      if (!g.pass && g.sim < 0.6 && row.tries >= 3) row.struggled = true;
+      row.log.push(r.error ? '(not recognized)' : `"${g.heard}"${g.pass ? ' ✅' : ` 🟠${Math.round(g.sim * 100)}%`}`);
+      if (r.error) status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error], ' ', playbackBtn(r.audioUrl)),
+        counts && h('div', { class: 'muted' }, '🟠 Counted as a try. Keep going.'));
+      else status.append(h('div', { class: 'heardrow' }, renderMarks(line.zh, g.marks), ' ', playbackBtn(r.audioUrl)),
         h('div', { class: g.pass ? 'good' : 'oops' }, g.pass ? '✅ Clear!' : counts ? '🟠 Counted — but listen again and fix the red ones.' : '❌ Not clear enough — listen and try again.'));
       badge.textContent = row.reads >= need ? `✅ ${need}/${need}` : `Read ${row.reads}/${need}`;
       badge.classList.toggle('done', row.reads >= need);
@@ -433,14 +453,18 @@ STEPS['read-aloud'] = async (st) => {
       lines.push(`⏭ ${text} (no speech recognition)`);
       continue;
     }
-    let heardModel = false;
+    let heardModel = false, fails = 0;
     const outcome = await new Promise(res => {
       const after = h('div', { class: 'actions' });
       micButton(c, {
         label: '🎤 Click and read it aloud',
         onResult(r, status) {
           status.innerHTML = '';
-          if (r.error) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); if (r.error !== 'no-speech') after.hidden = false; return; }
+          if (r.error) {
+            status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error)));
+            if (++fails >= 2 || !['no-speech', 'unclear'].includes(r.error)) after.hidden = false;   // Skip appears
+            return;
+          }
           const g = gradeSpeech(zh, r.alts);
           attempts.push({ g, heardModel, peeks: peeked.size });
           if (peekLater && attempts.length === 1) { peekNote.classList.remove('oops'); peekNote.textContent = '👆 Now you can tap any word you were stuck on to see its pinyin.'; }
@@ -540,12 +564,13 @@ STEPS['new-words'] = async (st) => {
         label: '🎤 Say it',
         onResult(r, status) {
           status.innerHTML = '';
-          if (r.error) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); return; }
+          if (r.error && !triedAnyway(r)) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); return; }
           tries++;
+          if (r.error) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error])); if (tries >= 2) next.disabled = false; return; }
           const g = gradeSpeech(it.hz, r.alts);
           ok = ok || g.pass;
           status.append(h('div', { class: g.pass ? 'good' : 'oops' }, g.pass ? '✅ Clear!' : `🟠 I heard “${g.heard}”. Listen again and try once more.`));
-          if (g.pass || tries >= 3) next.disabled = false;
+          if (g.pass || tries >= 2) next.disabled = false;
         },
       });
     }
@@ -796,11 +821,11 @@ STEPS['paper-writing'] = async (st) => {
   const ok = await loadHanziWriter();
   const grid = h('div', { class: 'writegrid' });
   c.append(grid);
-  for (const [hz, p, m] of st.chars) {
+  for (const [hz, p, m, parts] of st.chars) {
     const box = h('div', { class: 'tianzige' });
     const cell = h('div', { class: 'writecell' }, box,
       h('div', { class: 'wpy' }, p, ' ', h('button', { class: 'btn icon', onclick: () => Voice.speak(hz) }, '🔊')),
-      h('div', { class: 'muted' }, m));
+      h('div', { class: 'muted' }, m), parts && h('div', { class: 'wparts' }, parts));
     grid.append(cell);
     if (ok) {
       const w = HanziWriter.create(box, hz, { width: 150, height: 150, padding: 8, strokeAnimationSpeed: 0.8, delayBetweenStrokes: 250, showOutline: true, onLoadCharDataError: () => { box.textContent = hz; box.classList.add('static'); } });
@@ -819,12 +844,115 @@ STEPS['paper-writing'] = async (st) => {
   return { name: 'Paper writing', lines: [`${st.chars.map(x => x[0]).join(' ')} ×${times} — confirmed done after ${mins} min`] };
 };
 
+// ---------- meet the characters: how each character is built, before he practices or writes it ----------
+// spotOnly: true skips the cards (Saturday test / review).
+// cards: {hz, py, en, kind, parts:[{c, role: meaning|sound|part, en, py, strokes:[i]}], story, looks:[3], words:[[hz,py,en]]}
+// Each card: the character with its parts in color (表意 meaning part green, 表音 sound part blue), stroke order,
+// a memory story, and words that use it. Then a "spot it" round: find each character among look-alikes.
+const KIND_INFO = {
+  picture: ['象形', 'A picture', 'This character started as a drawing of the thing.'],
+  idea: ['会意', 'Ideas put together', 'Parts with meanings combine to make a new meaning.'],
+  sound: ['形声', 'Meaning part + sound part', 'One part tells you the meaning (表意), the other gives a hint for the sound (表音).'],
+  sign: ['指事', 'A sign', 'A picture plus a mark that points at the idea.'],
+};
+const ROLE_INFO = { meaning: ['表意', 'meaning'], sound: ['表音', 'sound'], part: ['', 'part'] };
+
+function colorChar(card, data) {
+  const role = {};
+  for (const p of card.parts || []) for (const i of p.strokes || []) role[i] = p.role;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 1024 1024');
+  svg.setAttribute('class', 'colorchar');
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('transform', 'translate(0, 900) scale(1, -1)');
+  data.strokes.forEach((d, i) => {
+    const path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('class', 'stroke ' + (role[i] || 'plain'));
+    g.append(path);
+  });
+  svg.append(g);
+  return svg;
+}
+
+STEPS['char-study'] = async (st) => {
+  const ok = await loadHanziWriter();
+  const cards = st.cards;
+  for (let i = 0; i < (st.spotOnly ? 0 : cards.length); i++) {   // spotOnly: just the look-alike check (tests, review)
+    const cd = cards[i];
+    const c = card(st.title, st.intro || 'Before you practice and write, learn how each character is <b>built</b>. Look at the colored parts, read the story, and watch the strokes.');
+    c.classList.add('charcard');
+    const pic = h('div', { class: 'charpic' }, h('span', { class: 'bigchar' }, cd.hz));
+    const kind = KIND_INFO[cd.kind];
+    c.append(counter(i, cards.length),
+      h('div', { class: 'charhead' }, pic,
+        h('div', { class: 'charinfo' },
+          h('div', { class: 'py big' }, cd.py, ' ', speakBtns(cd.hz, { slow: false })),
+          h('div', { class: 'en big' }, cd.en),
+          h('div', { class: 'kind' }, h('b', null, `${kind[0]} · ${kind[1]}`), h('div', { class: 'muted' }, kind[2])))));
+    if (ok) HanziWriter.loadCharacterData(cd.hz).then(data => { pic.innerHTML = ''; pic.append(colorChar(cd, data)); }).catch(() => {});
+    if (cd.parts && cd.parts.length) {
+      c.append(h('div', { class: 'parts' }, cd.parts.flatMap((p, k) => [
+        k ? h('span', { class: 'plus' }, '+') : null,
+        h('div', { class: 'ptile ' + p.role },
+          h('div', { class: 'pc' }, p.c),
+          h('div', { class: 'prole' }, ROLE_INFO[p.role][0] ? `${ROLE_INFO[p.role][0]} ${ROLE_INFO[p.role][1]}` : ROLE_INFO[p.role][1]),
+          h('div', { class: 'pmean' }, p.role === 'sound' ? p.py : p.en)),
+      ])));
+    }
+    c.append(h('div', { class: 'story' }, '💡 ', cd.story));
+    if (cd.words && cd.words.length) {
+      c.append(h('div', { class: 'cwords' }, h('div', { class: 'muted' }, 'Words with ' + cd.hz + ':'),
+        cd.words.map(([w, p, m]) => h('div', { class: 'cword' }, speakBtns(w, { slow: false }), h('span', { class: 'bigish' }, w), ` ${p} · ${m}`))));
+    }
+    // Stroke order (Hanzi Writer): animates once; he can replay or try writing it with the mouse / finger.
+    const next = h('button', { class: 'btn primary big', disabled: ok }, 'Next ▶');
+    if (ok) {
+      const box = h('div', { class: 'tianzige' });
+      const fb = h('div', { class: 'muted' });
+      c.append(h('div', { class: 'strokerow' }, box, h('div', null,
+        h('div', { class: 'muted' }, 'Stroke order'),
+        h('button', { class: 'btn small', onclick: () => { fb.textContent = ''; w.animateCharacter(); } }, '▶ Watch again'),
+        h('button', { class: 'btn small', onclick: () => { fb.textContent = 'Write it in the box, stroke by stroke.'; w.quiz({ onComplete: () => { fb.textContent = '✅ Nice writing!'; } }); } }, '✍️ Try writing it here'),
+        fb)));
+      const w = HanziWriter.create(box, cd.hz, { width: 150, height: 150, padding: 8, strokeAnimationSpeed: 0.9, delayBetweenStrokes: 200, showOutline: true,
+        onLoadCharDataError: () => { box.textContent = cd.hz; box.classList.add('static'); next.disabled = false; } });
+      Voice.speak(cd.hz);
+      w.animateCharacter({ onComplete: () => { next.disabled = false; } });
+      setTimeout(() => { next.disabled = false; }, 8000);
+    }
+    c.append(h('div', { class: 'actions' }, next));
+    await new Promise(res => next.onclick = res);
+  }
+  // Spot it: sound + meaning given; pick the character from look-alikes (no pinyin on the choices).
+  let right = 0; const missed = [];
+  const order = shuffle(cards);
+  for (let i = 0; i < order.length; i++) {
+    const cd = order[i];
+    const c = card(st.spotOnly ? st.title : '🔍 Spot it', 'Look closely — the other choices look similar! Which character is it?');
+    c.append(counter(i, order.length), h('div', { class: 'prompt' }, h('div', { class: 'py big' }, cd.py, ' ', speakBtns(cd.hz, { slow: false })), h('div', { class: 'en big' }, cd.en)));
+    Voice.speak(cd.hz);
+    const opts = shuffle([cd.hz, ...cd.looks]);
+    const r = await askChoice(c, opts.map(o => h('span', { class: 'zhchoice' }, o)), opts.indexOf(cd.hz), {
+      grid: true,
+      onReveal: () => h('div', { class: 'reveal' }, h('span', { class: 'bigish' }, cd.hz), ' ', cd.story),
+    });
+    if (r.correct) right++;
+    else missed.push(r.idk ? `${cd.hz}(?)` : `${cd.hz}(picked ${opts[r.chosen]})`);
+  }
+  return {
+    name: st.title, score: [right, cards.length],
+    lines: ['(score = found the character among look-alikes right after studying it)', `Studied: ${cards.map(x => x.hz).join(' ')}`, 'Missed: ' + (missed.join(' ') || '-')],
+  };
+};
+
 // ---------- finish: report + reward ----------
 function buildReport(L, sections, t0) {
   const mins = Math.round((Date.now() - t0) / 60000);
   const ua = navigator.userAgent;
   const dev = /CrOS/.test(ua) ? 'Chromebook' : /Android/.test(ua) ? 'Android' : /iPad|iPhone/.test(ua) ? 'iPad/iPhone' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : 'other';
-  const out = [`🐴 ${APP.name} · ${L.id} · ${L.title}`, `${new Date().toLocaleString()} · ${mins} min · ${dev}`];
+  const out = [`🐴 ${APP.name} · ${L.id} · ${L.title}`, `${new Date().toLocaleString()} · ${mins} min · ${dev}${sections.resumed ? ' · (page was reloaded; continued where he left off)' : ''}`];
   const scored = sections.filter(s => s.score);
   if (scored.length) out.push('SCORES: ' + scored.map(s => `${s.name} ${s.score[0]}/${s.score[1]}`).join(' · '));
   for (const s of sections) {
@@ -863,20 +991,33 @@ async function runLesson() {
   setPinyin(pinyinOn);
   document.getElementById('pyToggle').onclick = () => setPinyin(!pinyinOn);
   const bar = document.getElementById('bar');
-  const sections = [], t0 = Date.now();
+  let sections = [], t0 = Date.now(), from = 0;
   // Preview (for Mom / testing): lesson.html?id=w1d3&step=4 starts at step 4 and sends no report.
   const startAt = parseInt(new URLSearchParams(location.search).get('step'), 10);
   const preview = startAt >= 0;
-  for (let i = preview ? startAt : 0; i < L.steps.length; i++) {
+  // If the page closed or broke mid-lesson, offer to continue from the step he was on (saved after every step).
+  const saved = !preview && (Store.get('progress', {})[L.id]);
+  const keep = p => { const all = Store.get('progress', {}); if (p) all[L.id] = p; else delete all[L.id]; Store.set('progress', all); };
+  if (saved && saved.i > 0 && saved.i < L.steps.length && saved.n === L.steps.length) {
+    const c = card('👋 Welcome back!', `You stopped at part <b>${saved.i + 1} of ${L.steps.length}</b>. Your work so far is saved.`);
+    const again = await new Promise(res => c.append(h('div', { class: 'actions' },
+      h('button', { class: 'btn ghost', onclick: () => res(true) }, '↺ Start over'),
+      h('button', { class: 'btn primary big', onclick: () => res(false) }, 'Continue ▶'))));
+    if (!again) { sections = saved.sections; from = saved.i; t0 = Date.now() - saved.ms; sections.resumed = true; }
+    else keep(null);
+  }
+  for (let i = preview ? startAt : from; i < L.steps.length; i++) {
     bar.style.width = (100 * i / L.steps.length) + '%';
     const st = L.steps[i], ts = Date.now();
     const sec = await STEPS[st.type](st);
     if (sec) { sec.min = (Date.now() - ts) / 60000; sections.push(sec); }
+    if (!preview) keep({ i: i + 1, n: L.steps.length, sections, ms: Date.now() - t0 });
     window.scrollTo(0, 0);
   }
   bar.style.width = '100%';
   if (preview) { card('Preview finished', 'Preview mode: no report was sent and nothing was saved.').append(h('pre', { class: 'report' }, buildReport(L, sections, t0))); return; }
   await finish(L, sections, t0);
+  keep(null);
 }
 
 (function boot() {

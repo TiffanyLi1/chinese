@@ -145,43 +145,109 @@ const Ear = {
     try { this.stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { this.stream = null; }
     return this.stream;
   },
-  // Resolves {alts: [transcripts], error, audioUrl}
-  // continuous: keep listening through pauses (long answers) until he clicks again or maxMs.
-  async listen(maxMs = 10000, continuous = false) {
+  // Resolves {alts: [transcripts], error, audioUrl, loud}.
+  // Why it is built this way (Mom saw "I didn't hear anything" 10× in a row):
+  //  - Chrome's one-shot mode gives up if he starts a moment late, and often drops the final result of a
+  //    short word. So we always listen continuously, keep partial (interim) text as a fallback, restart the
+  //    recognizer if Chrome quits early, and stop ourselves after a pause once he has spoken.
+  //  - A volume meter tells "mic heard nothing" (no-speech) apart from "heard you, no words" (unclear).
+  // long: a 2–3 sentence answer (longer pauses allowed, up to 45 s).
+  // onLevel(0..1) drives the meter; onReady() fires when it is really listening.
+  async listen(maxMs = 10000, long = false, { onLevel, onReady } = {}) {
     if (!this.supported) return { alts: [], error: 'unsupported' };
     const stream = await this.getStream();
     let rec = null, chunks = [];
     if (stream && window.MediaRecorder) {
       try { rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data); rec.start(); } catch (e) { rec = null; }
     }
+    // Volume meter.
+    let peak = 0, lastLoud = 0, meterT = null, ctx = null;
+    if (stream) try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume().catch(() => {});
+      const an = ctx.createAnalyser(); an.fftSize = 1024;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Float32Array(an.fftSize);
+      meterT = setInterval(() => {
+        an.getFloatTimeDomainData(buf);
+        let sum = 0; for (const v of buf) sum += v * v;
+        const rms = Math.sqrt(sum / buf.length);
+        peak = Math.max(peak, rms);
+        if (rms > 0.02) lastLoud = Date.now();
+        if (onLevel) onLevel(Math.min(1, rms * 8));
+      }, 60);
+    } catch (e) { ctx = null; }
+
+    const pause = long ? 3500 : 2000;   // stop this long after he stops talking
+    const t0 = Date.now();
+    const done = [];                      // pieces from earlier recognizer sessions (each: [alternatives])
+    let cur = [];                         // pieces of the current session (final or still interim)
+    let error = null, stopped = false, lastWords = 0, r = null, readyFired = false;
     return new Promise(resolve => {
-      const r = new this.SR();
-      r.lang = 'zh-CN'; r.interimResults = false; r.maxAlternatives = continuous ? 1 : 5; r.continuous = continuous;
-      const alts = []; let error = null;
-      r.onresult = e => {
-        alts.length = 0;
-        if (continuous) alts.push([...e.results].map(res => res[0].transcript).join('，'));
-        else for (const res of e.results) for (let i = 0; i < res.length; i++) alts.push(res[i].transcript);
-      };
-      r.onerror = e => { error = e.error; };
-      r.onend = () => {
-        clearTimeout(t); this.current = null;
-        const done = audioUrl => resolve({ alts, error: alts.length ? null : (error || 'no-speech'), audioUrl });
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        clearInterval(meterT); clearInterval(watch); clearTimeout(cap);
+        const meterOk = ctx && ctx.state === 'running';
+        if (ctx) ctx.close().catch(() => {});
+        this.current = null;
+        // Build up to 5 full transcripts: the k-th uses each piece's k-th alternative (or its best).
+        const parts = [...done, ...cur].filter(p => p.length && p[0].trim());
+        let alts = [];
+        if (parts.length) {
+          const n = Math.max(...parts.map(p => p.length));
+          for (let k = 0; k < n; k++) alts.push(parts.map(p => p[Math.min(k, p.length - 1)]).join(long ? '，' : ''));
+        }
+        alts = [...new Set(alts)];
+        const loud = peak > 0.02 || !meterOk;   // no working meter → assume he spoke
+        const err = alts.length ? null : (error && !['no-speech', 'aborted'].includes(error) ? error : (loud ? 'unclear' : 'no-speech'));
+        const out = audioUrl => resolve({ alts, error: err, audioUrl, loud });
         if (rec && rec.state !== 'inactive') {
-          rec.onstop = () => done(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })) : null);
+          rec.onstop = () => out(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })) : null);
           rec.stop();
-        } else done(null);
+        } else out(null);
       };
-      const t = setTimeout(() => { try { r.stop(); } catch (e) {} }, maxMs);
-      this.current = r;
-      try { r.start(); } catch (e) { resolve({ alts: [], error: 'start-failed' }); }
+      const start = () => {
+        r = new this.SR();
+        r.lang = 'zh-CN'; r.interimResults = true; r.maxAlternatives = 5; r.continuous = true;
+        r.onaudiostart = () => { if (!readyFired) { readyFired = true; if (onReady) onReady(); } };
+        r.onresult = e => {
+          cur = [...e.results].map(res => res.isFinal ? [...res].map(x => x.transcript) : [res[0].transcript]);
+          lastWords = Date.now();
+        };
+        r.onerror = e => { error = e.error; };
+        r.onend = () => {
+          // Chrome sometimes ends on its own (silence, a hiccup). Keep going unless we stopped or time is up.
+          const fatal = ['not-allowed', 'service-not-allowed', 'audio-capture'].includes(error);
+          if (!stopped && !fatal && Date.now() - t0 < maxMs - 500) {
+            done.push(...cur); cur = [];
+            if (error === 'network' && !lastWords) { finish(); return; }
+            error = null;
+            try { start(); return; } catch (e) {}
+          }
+          finish();
+        };
+        this.current = r;
+        r.start();
+      };
+      const stopNow = () => { if (stopped) return; stopped = true; try { r.stop(); } catch (e) { finish(); } };
+      // After he has said something, stop once he has been quiet for `pause` ms.
+      const watch = setInterval(() => {
+        if (!lastWords) return;
+        if (Date.now() - Math.max(lastWords, lastLoud) > pause) stopNow();
+      }, 200);
+      const cap = setTimeout(stopNow, maxMs);
+      this.stopNow = stopNow;
+      try { start(); } catch (e) { clearInterval(watch); clearTimeout(cap); resolve({ alts: [], error: 'start-failed' }); }
     });
   },
-  stop() { if (this.current) try { this.current.stop(); } catch (e) {} },
+  stop() { if (this.stopNow) this.stopNow(); },
 };
 
 const EAR_ERRORS = {
-  'no-speech': "I didn't hear anything. Click the mic, then speak clearly.",
+  'no-speech': "I didn't hear anything. Check the mic: the green bar should move when you talk. Click 🎤, wait for 🔴 Speak now, then read.",
+  'unclear': "I heard you, but couldn't make out the words. Speak a little louder and closer to the mic, and read the whole line.",
   'not-allowed': 'The microphone is blocked. Click the 🔒 icon left of the web address → Microphone → Allow, then reload.',
   'service-not-allowed': 'The microphone is blocked. Click the 🔒 icon left of the web address → Microphone → Allow, then reload.',
   'audio-capture': 'No microphone found. Check that your mic is on.',
@@ -201,17 +267,30 @@ function num2zh(n) {
 function normZh(s) {
   return [...cjkOnly(String(s).replace(/\d+/g, m => num2zh(parseInt(m, 10))))].map(c => EQUIV[c] || c).join('');
 }
+// Same sound? The recognizer writes whatever character fits best, so 红 hóng may come back as 洪 hóng.
+// window.SOUNDS (shared/js/sounds.js) lists characters by toneless pinyin; same-sound characters count as a match.
+let soundOf = null;
+function sameSound(x, y) {
+  if (x === y) return true;
+  if (!window.SOUNDS) return false;
+  if (!soundOf) {
+    soundOf = {};
+    for (const [syl, cs] of Object.entries(window.SOUNDS)) for (const c of cs) (soundOf[c] = soundOf[c] || []).push(syl);
+  }
+  return (soundOf[x] || []).some(syl => (soundOf[y] || []).includes(syl));
+}
 // Edit distance with a per-target-character "matched" flag.
 function align(target, heard) {
   const a = [...target], b = [...heard], n = a.length, m = b.length;
+  const eq = (x, y) => sameSound(x, y);
   const D = Array.from({ length: n + 1 }, (_, i) => { const row = Array(m + 1).fill(0); row[0] = i; return row; });
   for (let j = 0; j <= m; j++) D[0][j] = j;
   for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
-    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (eq(a[i - 1], b[j - 1]) ? 0 : 1));
   const marks = Array(n).fill(false);
   let i = n, j = m;
   while (i > 0 && j > 0) {
-    if (a[i - 1] === b[j - 1] && D[i][j] === D[i - 1][j - 1]) { marks[i - 1] = true; i--; j--; }
+    if (eq(a[i - 1], b[j - 1]) && D[i][j] === D[i - 1][j - 1]) { marks[i - 1] = true; i--; j--; }
     else if (D[i][j] === D[i - 1][j - 1] + 1) { i--; j--; }
     else if (D[i][j] === D[i - 1][j] + 1) i--;
     else j--;
