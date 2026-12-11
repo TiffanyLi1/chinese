@@ -357,6 +357,32 @@ const Farm = {
   items() { return Store.get('farm', []); },
   add(list) { const f = this.items(); f.push(...list); Store.set('farm', f); },
 };
+// ---------- word memory (spaced repetition, kept in his browser) ----------
+// Every time a word is checked anywhere (word check, new words, spot it, smart review) its "box" moves:
+// right → up one box (seen again later), wrong → back to box 0 (seen again next lesson, and again in this one).
+// Box → days until it is due again. The 🌱 smart review at the start of each lesson asks the words that are due.
+const Memory = {
+  DAYS: [0, 1, 2, 4, 8, 16, 32],
+  all() { return Store.get('memory', {}); },
+  dayNum(d = new Date()) { return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); },
+  record(hz, ok) {
+    const m = this.all(), w = m[hz] || { box: 0, right: 0, wrong: 0 };
+    if (ok) { w.right++; w.box = Math.min(w.box + 1, this.DAYS.length - 1); }
+    else { w.wrong++; w.box = 0; }
+    w.due = this.dayNum() + this.DAYS[w.box];
+    w.last = this.dayNum();
+    m[hz] = w; Store.set('memory', m);
+  },
+  // Pick up to n due words from the pool ([[hz, py, en, startBox]]). Words never seen start in startBox, due now.
+  due(pool, n) {
+    const m = this.all(), today = this.dayNum();
+    const info = ([hz, , , start]) => m[hz] || { box: start || 0, wrong: 0, due: today, fresh: true };
+    return shuffle(pool)
+      .filter(w => info(w).due <= today && info(w).last !== today)
+      .sort((a, b) => info(a).box - info(b).box || info(b).wrong - info(a).wrong)
+      .slice(0, n);
+  },
+};
 function todayStr(d = new Date()) {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }

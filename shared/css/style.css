@@ -226,3 +226,4 @@ table.mw td:first-child { font-family: var(--zh); font-size: 24px; white-space: 
 .zhchoice { font-family: var(--zh); font-size: 44px; }
 .choices.grid .btn.choice:has(.zhchoice) { text-align: center; }
 .wparts { font-size: 13px; color: var(--sky); margin-top: 2px; }
+.center { text-align: center; }

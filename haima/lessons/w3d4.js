@@ -1,0 +1,232 @@
+// Built from w3d4.yaml by scripts/build_lesson.py — edit the plan or library, not this file.
+window.LESSON = {
+ "id": "w3d4",
+ "title": "Week 3 · Day 4 · Grandma's dumplings",
+ "reward": [{"e": "🥟", "label": "dumplings"}],
+ "finishText": "You can say what people can cook — 会! 🥟 Dumplings are on your farm.",
+ "week": 3,
+ "day": 4,
+ "steps": [
+  {"type": "smart-review", "count": 10, "title": "🌱 Smart review", "pool": [
+   ["爷爷", "yéye", "grandpa (dad's dad)", 2],
+   ["奶奶", "nǎinai", "grandma (dad's mom)", 2],
+   ["哥哥", "gēge", "older brother", 2],
+   ["名字", "míngzi", "name", 2],
+   ["现在", "xiànzài", "now", 2],
+   ["农场", "nóngchǎng", "farm", 2],
+   ["动物", "dòngwù", "animal", 2],
+   ["一起", "yìqǐ", "together", 2],
+   ["牛", "niú", "cow", 2],
+   ["猪", "zhū", "pig", 2],
+   ["鹅", "é", "goose", 2],
+   ["鱼", "yú", "fish", 2],
+   ["只", "zhī", "(measure word for most animals)", 2],
+   ["头", "tóu", "(measure word for cows, pigs); head", 2],
+   ["条", "tiáo", "(measure word: long things — fish, rivers, roads)", 2],
+   ["已经", "yǐjīng", "already", 2],
+   ["河", "hé", "river", 2],
+   ["洗", "xǐ", "to wash", 2],
+   ["草", "cǎo", "grass", 2],
+   ["花", "huā", "flower", 2],
+   ["但是", "dànshì", "but", 2],
+   ["医生", "yīshēng", "doctor", 2],
+   ["商店", "shāngdiàn", "store", 2],
+   ["多少钱", "duōshao qián", "how much (money)?", 2],
+   ["颜色", "yánsè", "color", 1],
+   ["红色", "hóngsè", "red", 1],
+   ["黄色", "huángsè", "yellow", 1],
+   ["黑色", "hēisè", "black", 1],
+   ["白色", "báisè", "white", 1],
+   ["绿色", "lǜsè", "green", 1],
+   ["可爱", "kě'ài", "cute", 1],
+   ["聪明", "cōngming", "smart", 1],
+   ["长", "cháng", "long", 1],
+   ["短", "duǎn", "short (length)", 1],
+   ["毛", "máo", "fur, hair, wool", 1],
+   ["尾巴", "wěiba", "tail", 1],
+   ["耳朵", "ěrduo", "ear", 1],
+   ["眼睛", "yǎnjing", "eye", 1],
+   ["胖", "pàng", "fat", 1],
+   ["瘦", "shòu", "thin", 1],
+   ["鸡蛋", "jīdàn", "egg", 1],
+   ["牛奶", "niúnǎi", "milk", 1],
+   ["羊毛", "yángmáo", "wool", 1],
+   ["苹果", "píngguǒ", "apple", 1],
+   ["虽然", "suīrán", "although", 1],
+   ["可是", "kěshì", "but", 1],
+   ["还是", "háishi", "still; or (in questions)", 1],
+   ["鸟", "niǎo", "bird", 1],
+   ["谁", "shéi", "who", 1],
+   ["哪儿", "nǎr", "where", 1],
+   ["怎么样", "zěnmeyàng", "how is it? / what's it like?", 1],
+   ["吗", "ma", "(yes/no question word)", 1],
+   ["呢", "ne", "(what about…?)", 1],
+   ["树", "shù", "tree", 1],
+   ["森林", "sēnlín", "forest", 1],
+   ["木头", "mùtou", "wood", 1],
+   ["他们", "tāmen", "they", 1],
+   ["住", "zhù", "to live (somewhere)", 1],
+   ["做", "zuò", "to do, to make", 1],
+   ["休息", "xiūxi", "to rest", 1],
+   ["院子", "yuànzi", "yard", 1],
+   ["帮", "bāng", "to help", 1],
+   ["先", "xiān", "first", 1],
+   ["然后", "ránhòu", "then, after that", 1],
+   ["早饭", "zǎofàn", "breakfast", 1],
+   ["午饭", "wǔfàn", "lunch", 1],
+   ["晚饭", "wǎnfàn", "dinner", 1],
+   ["饿", "è", "hungry", 1],
+   ["饱", "bǎo", "full (after eating)", 1],
+   ["想", "xiǎng", "to want to; would like", 1],
+   ["菜园", "càiyuán", "vegetable garden", 1],
+   ["西红柿", "xīhóngshì", "tomato", 0],
+   ["土豆", "tǔdòu", "potato", 0],
+   ["白菜", "báicài", "napa cabbage", 1],
+   ["甜", "tián", "sweet", 1],
+   ["了", "le", "(it happened / it's done)", 1],
+   ["水", "shuǐ", "water", 0],
+   ["茶", "chá", "tea", 0],
+   ["果汁", "guǒzhī", "juice", 0],
+   ["杯", "bēi", "cup (a cup of)", 0],
+   ["碗", "wǎn", "bowl (a bowl of)", 0],
+   ["瓶", "píng", "bottle (a bottle of)", 0]
+  ]},
+  {"type": "new-words", "intro": "Cooking and tasting. Listen, look at the hint, and say each word.", "title": "🆕 New words", "items": [
+   ["会", "huì", "can (know how to)", "会 + verb = a skill you learned: 我会做饭 = I can cook."],
+   ["做饭", "zuòfàn", "to cook", "做 make + 饭 meal = cook"],
+   ["面条", "miàntiáo", "noodles", "面 noodles + 条 (long thin things — like 一条鱼!)"],
+   ["饺子", "jiǎozi", "dumplings", "饣 food + 交 jiāo (the sound) → 饺子"],
+   ["好吃", "hǎochī", "tasty, delicious", "好 good + 吃 eat = good to eat"],
+   ["辣", "là", "spicy", "辛 = a sharp, burning taste. 很辣 = very spicy!"]
+  ], "others": [
+   ["晚饭", "wǎnfàn", "dinner"],
+   ["饿", "è", "hungry"],
+   ["饱", "bǎo", "full (after eating)"],
+   ["想", "xiǎng", "to want to; would like"],
+   ["菜园", "càiyuán", "vegetable garden"],
+   ["西红柿", "xīhóngshì", "tomato"],
+   ["土豆", "tǔdòu", "potato"],
+   ["白菜", "báicài", "napa cabbage"],
+   ["甜", "tián", "sweet"],
+   ["了", "le", "(it happened / it's done)"],
+   ["水", "shuǐ", "water"],
+   ["茶", "chá", "tea"],
+   ["果汁", "guǒzhī", "juice"],
+   ["杯", "bēi", "cup (a cup of)"],
+   ["碗", "wǎn", "bowl (a bowl of)"],
+   ["瓶", "píng", "bottle (a bottle of)"]
+  ]},
+  {"type": "char-study", "title": "🔎 Meet the characters", "cards": [
+   {"hz": "会", "py": "huì", "en": "can (know how to); meeting", "kind": "idea", "parts": [{"c": "人", "role": "part", "en": "people (the roof)", "strokes": [0, 1]}, {"c": "云", "role": "part", "en": "clouds / talking", "strokes": [2, 3, 4, 5]}], "story": "People 人 under the roof talking 云 together — a meeting (开会). It also means \"can, know how to\": 我会做饭 = I can cook.", "looks": ["云", "公", "去"], "words": []},
+   {"hz": "面", "py": "miàn", "en": "face; noodles", "kind": "picture", "parts": [], "story": "An old drawing of a face — the box is the face and the lines inside are eyes and nose. It also means noodles 面条 (long strips of dough).", "looks": ["而", "西", "回"], "words": [["面条", "miàntiáo", "noodles"]]},
+   {"hz": "饺", "py": "jiǎo", "en": "dumpling", "kind": "sound", "parts": [{"c": "饣", "role": "meaning", "en": "food", "strokes": [0, 1, 2]}, {"c": "交", "role": "sound", "py": "jiāo", "strokes": [3, 4, 5, 6, 7, 8]}], "story": "Food 饣 + 交 jiāo for the sound → jiǎo. 饺子 = dumplings. The same 交 is the sound part of 校 xiào (学校)!", "looks": ["交", "校", "饭"], "words": [["饺子", "jiǎozi", "dumplings"]]},
+   {"hz": "辣", "py": "là", "en": "spicy", "kind": "sound", "parts": [{"c": "辛", "role": "meaning", "en": "bitter / sharp taste", "strokes": [0, 1, 2, 3, 4, 5, 6]}, {"c": "束", "role": "sound", "py": "shù", "strokes": [7, 8, 9, 10, 11, 12, 13]}], "story": "辛 means a sharp, burning taste. 束 is a bundle (like a bundle of chili peppers!). 很辣 = very spicy.", "looks": ["辛", "剌", "棘"], "words": []},
+   {"hz": "吃", "py": "chī", "en": "to eat", "kind": "sound", "parts": [{"c": "口", "role": "meaning", "en": "mouth", "strokes": [0, 1, 2]}, {"c": "乞", "role": "sound", "py": "qǐ", "strokes": [3, 4, 5]}], "story": "口 = mouth, you eat with it. 乞 qǐ is a sound hint → chī. 吃饭 = eat a meal.", "looks": ["吗", "喝", "乞"], "words": [["吃饭", "chīfàn", "to eat (a meal)"], ["好吃", "hǎochī", "tasty, delicious"]]}
+  ]},
+  {"type": "paper-writing", "title": "✏️ Paper writing", "chars": [
+   ["会", "huì", "can (know how to)", "人 people (the roof) + 云 clouds / talking"],
+   ["面", "miàn", "(in 面条 = noodles)"],
+   ["饺", "jiǎo", "(in 饺子 = dumplings)", "饣 food + 交 jiāo"],
+   ["辣", "là", "spicy", "辛 bitter / sharp taste + 束 shù"],
+   ["吃", "chī", "to eat", "口 mouth + 乞 qǐ"]
+  ]},
+  {"type": "read-after", "title": "🥟 Grandma can make dumplings", "lines": [
+   {"zh": "奶奶|nǎinai 会|huì 做|zuò 饺子|jiǎozi 。", "en": "Grandma can make dumplings.", "v": "boy"},
+   {"zh": "她|tā 做|zuò 的|de 饺子|jiǎozi 很|hěn 好吃|hǎochī 。", "en": "The dumplings she makes are delicious.", "v": "boy"},
+   {"zh": "爷爷|yéye 会|huì 做|zuò 面条|miàntiáo ， 可是|kěshì 他|tā 的|de 面条|miàntiáo 太|tài 辣|là 了|le ！", "en": "Grandpa can make noodles, but his noodles are too spicy!", "v": "boy"},
+   {"zh": "我|wǒ 不|bú 会|huì 做饭|zuòfàn 。", "en": "I can't cook.", "v": "boy"},
+   {"zh": "没关系|méi_guānxi ， 我|wǒ 教|jiāo 你|nǐ ！", "en": "That's OK, I'll teach you!"}
+  ]},
+  {"type": "grammar-card", "title": "🎓 会 + verb = can (a skill you learned)", "intro": "<div class='formula'>who + 会 + verb</div>我会做饭 = I can cook (I know how).<br>Can't: <b>不会</b>: 爸爸不会做饭.<br>Compare: <b>想</b> = want to · <b>会</b> = know how to.<br>我想做饭 = I want to cook. &nbsp; 我会做饭 = I can cook.", "examples": [
+   {"zh": "奶奶|nǎinai 会|huì 做|zuò 饺子|jiǎozi 。", "en": "Grandma can make dumplings."},
+   {"zh": "我|wǒ 不|bú 会|huì 做饭|zuòfàn 。", "en": "I can't cook.", "note": "不 before 会 is bú (4th + 4th)"},
+   {"zh": "你|nǐ 会|huì 说|shuō 中文|Zhōngwén 吗|ma ？", "en": "Can you speak Chinese?"}
+  ]},
+  {"type": "fill", "title": "🎓 会 or 想?", "intro": "Can (a skill) or want to?", "items": [
+   {"zh": "我|wǒ 会|huì 做|zuò 面条|miàntiáo 。", "opts": ["想|xiǎng"], "en": "I can make noodles.", "why": "Can (a skill) → 会. 想 = want to.", "blank": 1},
+   {"zh": "我|wǒ 饿|è 了|le ， 我|wǒ 想|xiǎng 吃|chī 饭|fàn 。", "opts": ["会|huì"], "en": "I'm hungry; I want to eat.", "why": "Want to → 想.", "blank": 5},
+   {"zh": "你|nǐ 会|huì 说|shuō 中文|Zhōngwén 吗|ma ？", "opts": ["想|xiǎng"], "en": "Can you speak Chinese?", "why": "Can (a skill) → 会.", "blank": 1}
+  ]},
+  {"type": "order", "title": "🧩 Word order", "items": [
+   {"zh": "奶奶|nǎinai 会|huì 做|zuò 饺子|jiǎozi 。", "en": "Grandma can make dumplings.", "rule": "会 goes BEFORE the verb.", "check": ["会", "做"]},
+   {"zh": "妈妈|māma 做的|zuò_de 菜|cài 很|hěn 好吃|hǎochī 。", "en": "The food Mom makes is delicious.", "rule": "🧩 “Mom makes” describes the food → 妈妈做的 + 菜.", "check": ["做的", "菜"]},
+   {"zh": "我|wǒ 想|xiǎng 吃|chī 饺子|jiǎozi 。", "en": "I want to eat dumplings.", "rule": "想 goes BEFORE the verb.", "check": ["想", "吃"]}
+  ]},
+  {"type": "new-words", "review": true, "title": "🔁 Remember these?", "intro": "Today's and yesterday's words — no pinyin.", "items": [
+   ["会", "huì", "can (know how to)", "会 + verb = a skill you learned: 我会做饭 = I can cook."],
+   ["做饭", "zuòfàn", "to cook", "做 make + 饭 meal = cook"],
+   ["面条", "miàntiáo", "noodles", "面 noodles + 条 (long thin things — like 一条鱼!)"],
+   ["饺子", "jiǎozi", "dumplings", "饣 food + 交 jiāo (the sound) → 饺子"],
+   ["好吃", "hǎochī", "tasty, delicious", "好 good + 吃 eat = good to eat"],
+   ["辣", "là", "spicy", "辛 = a sharp, burning taste. 很辣 = very spicy!"],
+   ["杯", "bēi", "cup (a cup of)", "一杯水 = a cup of water. 木: old cups were wooden."],
+   ["碗", "wǎn", "bowl (a bowl of)", "一碗饭 = a bowl of rice. 石: bowls were stone or clay."]
+  ], "others": [
+   ["晚饭", "wǎnfàn", "dinner"],
+   ["饿", "è", "hungry"],
+   ["饱", "bǎo", "full (after eating)"],
+   ["想", "xiǎng", "to want to; would like"],
+   ["菜园", "càiyuán", "vegetable garden"],
+   ["西红柿", "xīhóngshì", "tomato"],
+   ["土豆", "tǔdòu", "potato"],
+   ["白菜", "báicài", "napa cabbage"],
+   ["甜", "tián", "sweet"],
+   ["了", "le", "(it happened / it's done)"],
+   ["水", "shuǐ", "water"],
+   ["茶", "chá", "tea"],
+   ["果汁", "guǒzhī", "juice"],
+   ["瓶", "píng", "bottle (a bottle of)"]
+  ]},
+  {"type": "quiz", "title": "🔍 Sound detective", "items": [
+   {"show": "校", "q": "校 (学校) has 交 (jiāo) on the right. How might it sound?", "opts": ["xiào", "mù", "shù", "lín"], "why": "交 jiāo → xiào. Same sound part as 饺 jiǎo!", "say": "校"},
+   {"show": "板", "q": "板 has 反 (fǎn) on the right. How might it sound?", "opts": ["bǎn", "mù", "fàn", "shù"], "why": "反 fǎn → bǎn. 木 on the left = made of wood (a board).", "say": "板"},
+   {"show": "饱", "q": "饱 = 饣 + 包 (bāo). How might 饱 sound?", "opts": ["bǎo", "fàn", "chī", "mǎ"], "why": "包 bāo gives the sound → bǎo (full).", "say": "饱"}
+  ]},
+  {"type": "read-aloud", "title": "📖 Read it yourself", "peek": "after", "intro": "Read the sentence aloud <b>on your own first</b>. After your first try you can tap words to peek, then try again.", "items": [
+   "我|wǒ 会|huì 做|zuò 面条|miàntiáo 。",
+   "爸爸|bàba 不|bú 会|huì 做饭|zuòfàn 。",
+   "这个|zhège 菜|cài 太|tài 辣|là 了|le ！"
+  ]},
+  {"type": "read-check", "title": "📚 Read and understand", "intro": "Read it (no pinyin, no sound) and answer.", "items": [
+   {"zh": "妈妈|māma 做|zuò 的|de 饺子|jiǎozi 很|hěn 好吃|hǎochī 。", "opts": ["The dumplings Mom makes are delicious.", "Mom likes eating dumplings.", "Mom can't make dumplings.", "Mom bought delicious dumplings."]},
+   {"zh": "我|wǒ 很|hěn 喜欢|xǐhuan 吃|chī 饺子|jiǎozi ， 可是|kěshì 我|wǒ 不|bú 会|huì 做|zuò 。 我|wǒ 奶奶|nǎinai 会|huì 做|zuò ， 她|tā 做|zuò 的|de 饺子|jiǎozi 很|hěn 好吃|hǎochī 。", "opts": ["His grandma", "He can", "Nobody in his family", "His mom"], "q": "Who can make dumplings?"}
+  ]},
+  {"type": "listen-check", "title": "👂 Listening", "intro": "Listen (no words on screen) and pick the best answer. You can replay or play it slowly.", "items": [
+   {"zh": "我|wǒ 会|huì 做|zuò 饺子|jiǎozi ， 可是|kěshì 我|wǒ 不|bú 会|huì 做|zuò 面条|miàntiáo 。", "opts": ["She can make dumplings but not noodles.", "She can make noodles but not dumplings.", "She can make both.", "She wants to eat dumplings."], "v": "girl"},
+   {"zh": "这个|zhège 菜|cài 很|hěn 辣|là ， 可是|kěshì 很|hěn 好吃|hǎochī 。", "opts": ["The dish is spicy but delicious.", "The dish is sweet and delicious.", "The dish is too spicy to eat.", "The dish is expensive."], "v": "boy"},
+   {"zh": "我|wǒ 爸爸|bàba 每天|měitiān 做饭|zuòfàn ， 他|tā 做|zuò 的|de 面条|miàntiáo 最|zuì 好吃|hǎochī 。", "opts": ["Her dad cooks every day; his noodles are the best.", "Her mom cooks every day.", "Her dad can't cook.", "Her dad likes eating noodles every day."], "v": "girl"},
+   {"zh": "虽然|suīrán 饺子|jiǎozi 很|hěn 好吃|hǎochī ， 但是|dànshì 我|wǒ 已经|yǐjīng 吃饱|chībǎo 了|le 。", "opts": ["The dumplings are delicious, but he's already full.", "The dumplings aren't good, so he's not eating.", "He's hungry and wants dumplings.", "He hasn't eaten dumplings yet."], "v": "boy"}
+  ]},
+  {"type": "free-speak", "title": "💬 Talk about cooking", "intro": "Say <b>2 sentences</b>. Click the mic, talk, and click again when you're done.", "items": [
+   {"q": "你|nǐ 家|jiā 谁|shéi 会|huì 做饭|zuòfàn ？ 他|tā 做|zuò 的|de 什么|shénme 菜|cài 好吃|hǎochī ？", "en": "Who in your family can cook? What dish of theirs is tasty?", "hint": "我|wǒ 妈妈|māma 会|huì 做饭|zuòfàn 。 她|tā 做|zuò 的|de … 很|hěn 好吃|hǎochī 。", "example": "我|wǒ 妈妈|māma 会|huì 做饭|zuòfàn 。 她|tā 做|zuò 的|de 饺子|jiǎozi 很|hěn 好吃|hǎochī ， 我|wǒ 不|bú 会|huì 做|zuò 。", "exampleEn": "My mom can cook. Her dumplings are delicious. I can't make them.", "need": ["会"], "min": 10}
+  ]},
+  {"type": "free-write", "title": "✍️ Write it", "items": [
+   {"q": "你|nǐ 会|huì 做|zuò 什么|shénme ？ 你|nǐ 喜欢|xǐhuan 吃|chī 辣|là 的|de 吗|ma ？", "en": "What can you make? Do you like spicy food?", "hint": "我|wǒ 会|huì … 。 我|wǒ （ 不|bù ） 喜欢|xǐhuan 吃|chī 辣|là 的|de …", "example": "我|wǒ 会|huì 做|zuò 面条|miàntiáo 。 我|wǒ 不|bù 喜欢|xǐhuan 吃|chī 辣|là 的|de ， 因为|yīnwèi 太|tài 辣|là 了|le 。", "exampleEn": "I can make noodles. I don't like spicy food because it's too spicy.", "need": ["会"], "min": 10}
+  ]},
+  {"type": "pinyin-check", "title": "🎵 Tone marks", "intro": "Listen. Which pinyin is exactly right?", "items": [
+   {"say": "饺子", "opts": ["jiǎozi", "jiāozi", "jiǎozǐ"]},
+   {"say": "面条", "opts": ["miàntiáo", "miántiáo", "miàntiāo"]},
+   {"say": "好吃", "opts": ["hǎochī", "hàochī", "hǎochí"]},
+   {"say": "但是", "opts": ["dànshì", "dánshì", "dànshí"]}
+  ]},
+  {"type": "char-check", "ask": "pinyin", "title": "📖 Word check", "intro": "How do you say this word? Pick the <b>exact</b> pinyin — watch the tones! Or click “I don't know.” No sound on purpose: this checks reading.", "items": [
+   ["会", "huì", "can (know how to)"],
+   ["好吃", "hǎochī", "tasty, delicious"],
+   ["面条", "miàntiáo", "noodles"],
+   ["做饭", "zuòfàn", "to cook"],
+   ["饺子", "jiǎozi", "dumplings"],
+   ["辣", "là", "spicy"],
+   ["茶", "chá", "tea"],
+   ["果汁", "guǒzhī", "juice"],
+   ["瓶", "píng", "bottle (a bottle of)"],
+   ["甜", "tián", "sweet"]
+  ]},
+  {"type": "write-recall", "title": "✏️ Write from memory", "chars": [
+   ["会", "huì", "can (know how to); meeting"],
+   ["面", "miàn", "face; noodles"],
+   ["饺", "jiǎo", "dumpling"],
+   ["辣", "là", "spicy"],
+   ["吃", "chī", "to eat"]
+  ]},
+ ]
+};

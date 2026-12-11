@@ -22,4 +22,15 @@ window.CATALOG = [
       { id: 'w2d6', name: 'Saturday', title: '🏆 Week 2 test (Units 1–2)', sub: '20–25 minutes · STAMP-style', ready: true },
     ],
   },
+  {
+    week: 3, title: 'Week 3 · Food: meals, the garden, the market',
+    days: [
+      { id: 'w3d1', name: 'Day 1', title: "I'm hungry!", sub: '早饭 午饭 晚饭 · 想 + verb · 饣', ready: true },
+      { id: 'w3d2', name: 'Day 2', title: "Grandpa's garden", sub: '了 vs 没 · vegetables · 艹', ready: true },
+      { id: 'w3d3', name: 'Day 3', title: 'A cup, a bowl, a bottle', sub: '杯 碗 瓶 · drinks', ready: true },
+      { id: 'w3d4', name: 'Day 4', title: "Grandma's dumplings", sub: '会 vs 想 · cooking · 交', ready: true },
+      { id: 'w3d5', name: 'Day 5', title: 'At the market', sub: '买 卖 · 多少钱 · 块 · 贝', ready: true },
+      { id: 'w3d6', name: 'Saturday', title: '🏆 Week 3 test (Units 1–3)', sub: '25 minutes · STAMP-style', ready: true },
+    ],
+  },
 ];

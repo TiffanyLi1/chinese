@@ -335,6 +335,7 @@ STEPS['char-check'] = async (st) => {
       onReveal: () => { Voice.speak(it.hz); return h('div', { class: 'reveal' }, h('span', { class: 'bigish' }, it.hz), ` ${it.p} · ${it.m}`); },
     });
     if (byPinyin) { perLevel[levels[i]][1]++; if (r.correct) perLevel[levels[i]][0]++; }
+    Memory.record(it.hz, r.correct);
     if (r.correct) { right++; known.push(it.hz); }
     else if (r.idk) idk.push(it.hz);
     else {
@@ -545,57 +546,138 @@ function answerOk(it, said) {
   return zh.length >= (it.min || 4) && (!it.need || it.need.some(w => zh.includes(normZh(w))));
 }
 
-// ---------- new words: see + hear + say each one, then a quick no-pinyin meaning check ----------
-// items: [hz, pinyin, meaning]
-STEPS['new-words'] = async (st) => {
-  const items = st.items.map(([hz, p, m]) => ({ hz, p, m }));
-  const said = [];
-  for (let i = 0; i < (st.review ? 0 : items.length); i++) {
-    const it = items[i];
-    const c = card(st.title, st.intro || 'Listen, look at the characters, and say the word. Then click Next.');
-    c.append(counter(i, items.length),
-      h('div', { class: 'newword' }, h('div', { class: 'bigchar' + (it.hz.length > 2 ? ' long' : '') }, it.hz),
-        h('div', { class: 'py' }, it.p, ' ', speakBtns(it.hz)), h('div', { class: 'en' }, it.m)));
-    Voice.speak(it.hz);
-    const next = h('button', { class: 'btn primary big', disabled: Ear.supported }, 'Next ▶');
-    let tries = 0, ok = false;
-    if (Ear.supported) {
-      micButton(c, {
-        label: '🎤 Say it',
-        onResult(r, status) {
-          status.innerHTML = '';
-          if (r.error && !triedAnyway(r)) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); return; }
-          tries++;
-          if (r.error) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error])); if (tries >= 2) next.disabled = false; return; }
-          const g = gradeSpeech(it.hz, r.alts);
-          ok = ok || g.pass;
-          status.append(h('div', { class: g.pass ? 'good' : 'oops' }, g.pass ? '✅ Clear!' : `🟠 I heard “${g.heard}”. Listen again and try once more.`));
-          if (g.pass || tries >= 2) next.disabled = false;
-        },
-      });
-    }
-    c.append(h('div', { class: 'actions' }, next));
-    await new Promise(res => next.onclick = res);
-    said.push(`${it.hz}${ok ? '✅' : tries ? '🟠' : ''}`);
+// ---------- new words: learn 3 → recall those 3 → learn 3 more → recall all; misses come back until right ----------
+// items: [hz, pinyin, meaning]. review:true = recall only (🌱 farm review / mid-lesson "remember these?").
+// Why: Week 2 reports showed he forgot words seconds after seeing them (3/8 right after learning). Recalling in small
+// sets, then again mixed, with misses repeated until right, is what makes them stick (retrieval practice).
+async function learnWord(st, it, i, n) {
+  const c = card(st.title, st.intro || 'Listen, look at the characters, and say the word. Then click Next.');
+  c.append(counter(i, n),
+    h('div', { class: 'newword' }, h('div', { class: 'bigchar' + (it.hz.length > 2 ? ' long' : '') }, it.hz),
+      h('div', { class: 'py' }, it.p, ' ', speakBtns(it.hz)), h('div', { class: 'en' }, it.m)));
+  if (it.hint) c.append(h('div', { class: 'story' }, '💡 ', it.hint));
+  Voice.speak(it.hz);
+  const next = h('button', { class: 'btn primary big', disabled: Ear.supported }, 'Next ▶');
+  let tries = 0, ok = false;
+  if (Ear.supported) {
+    micButton(c, {
+      label: '🎤 Say it',
+      onResult(r, status) {
+        status.innerHTML = '';
+        if (r.error && !triedAnyway(r)) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error] || ('Problem: ' + r.error))); return; }
+        tries++;
+        if (r.error) { status.append(h('div', { class: 'oops' }, EAR_ERRORS[r.error])); if (tries >= 2) next.disabled = false; return; }
+        const g = gradeSpeech(it.hz, r.alts);
+        ok = ok || g.pass;
+        status.append(h('div', { class: g.pass ? 'good' : 'oops' }, g.pass ? '✅ Clear!' : `🟠 I heard “${g.heard}”. Listen again and try once more.`));
+        if (g.pass || tries >= 2) next.disabled = false;
+      },
+    });
   }
-  // Quick check: characters only (no pinyin, no sound) → meaning.
-  let right = 0; const missed = [];
-  const order = shuffle(items);
-  for (let i = 0; i < order.length; i++) {
-    const it = order[i];
-    const c = card(st.review ? st.title : '⚡ Quick check', st.review ? (st.intro || 'Words from before. No pinyin, no sound: what does it mean?') : 'No pinyin, no sound: what does it mean?');
-    c.append(counter(i, order.length), h('div', { class: 'bigchar' + (it.hz.length > 2 ? ' long' : '') }, it.hz));
-    const opts = shuffle([it, ...shuffle(items.filter(x => x !== it)).slice(0, 3)]);
+  c.append(h('div', { class: 'actions' }, next));
+  await new Promise(res => next.onclick = res);
+  return `${it.hz}${ok ? '✅' : tries ? '🟠' : ''}`;
+}
+
+// Meaning recall: characters only → pick the meaning. Missed words are asked again at the end (up to 2 more times).
+// Distractor meanings come from `others` too, so the choices aren't only today's words.
+async function recallRound(title, intro, items, others = [], { record = false } = {}) {
+  let queue = shuffle(items), firstRight = 0, k = 0;
+  const tries = new Map(), missed = [];
+  const total = items.length;
+  while (queue.length) {
+    const it = queue.shift();
+    const n = (tries.get(it) || 0) + 1; tries.set(it, n);
+    const c = card(title, n > 1 ? '🔁 This one came back — do you remember it now?' : intro);
+    c.append(h('div', { class: 'counter' }, n > 1 ? 'again' : `${++k} / ${total}`), h('div', { class: 'bigchar' + (it.hz.length > 2 ? ' long' : '') }, it.hz));
+    const pool = [...items, ...others].filter(x => x.hz !== it.hz && x.m !== it.m);
+    const opts = shuffle([it, ...shuffle(pool).slice(0, 3)]);
     const r = await askChoice(c, opts.map(o => o.m), opts.indexOf(it), {
       grid: true,
       onReveal: () => { Voice.speak(it.hz); return h('div', { class: 'reveal' }, h('span', { class: 'bigish' }, it.hz), ` ${it.p} · ${it.m}`); },
     });
-    if (r.correct) right++;
-    else missed.push(r.idk ? `${it.hz}(?)` : `${it.hz}(picked “${opts[r.chosen].m}”)`);
+    if (n === 1) {
+      if (record) Memory.record(it.hz, r.correct);
+      if (r.correct) firstRight++;
+      else missed.push(r.idk ? `${it.hz}(?)` : `${it.hz}(picked “${opts[r.chosen].m}”)`);
+    }
+    if (!r.correct && n < 3) queue.splice(Math.min(queue.length, 2), 0, it);   // comes back soon, not right away
+  }
+  const again = [...tries].filter(([, n]) => n > 1).map(([it, n]) => `${it.hz}×${n}`);
+  return { firstRight, missed, again };
+}
+
+STEPS['new-words'] = async (st) => {
+  const items = st.items.map(([hz, p, m, hint]) => ({ hz, p, m, hint }));
+  const others = (st.others || []).map(([hz, p, m]) => ({ hz, p, m }));
+  const said = [];
+  if (!st.review) {
+    // Learn in sets of 3; after each set, recall that set (meanings).
+    for (let s = 0; s < items.length; s += 3) {
+      const set = items.slice(s, s + 3);
+      for (let i = 0; i < set.length; i++) said.push(await learnWord(st, set[i], s + i, items.length));
+      if (set.length > 1) await recallRound('⚡ Quick check', 'Just these words. No pinyin, no sound: what does it mean?', set);
+    }
+  }
+  // Mixed recall of all the words (counts in the report and in his word memory).
+  const r = await recallRound(st.review ? st.title : '⚡ All together now',
+    st.review ? (st.intro || 'Words from before. No pinyin, no sound: what does it mean?') : 'All the new words, mixed up. What does each mean?',
+    items, others, { record: true });
+  return {
+    name: st.title, score: [r.firstRight, items.length],
+    lines: ['(score = knew the meaning from characters only, first try)', ...(st.review ? [] : ['Said: ' + said.join(' ')]),
+      'Missed: ' + (r.missed.join(' ') || '-'), ...(r.again.length ? ['Needed again: ' + r.again.join(' ')] : [])],
+  };
+};
+
+// ---------- smart review: the words his memory says are due (spaced repetition), 3 kinds of questions ----------
+// pool: [[hz, py, en, startBox]] every word taught so far. Picks up to `count` due words (misses first).
+// Each word gets one of: meaning (characters → meaning), sound (characters → exact pinyin), hear (sound → characters).
+// Misses come back at the end of the round until right (max 3 tries).
+STEPS['smart-review'] = async (st) => {
+  const pool = st.pool.map(([hz, p, m, box]) => ({ hz, p, m, box }));
+  const picked = Memory.due(st.pool, st.count || 10).map(([hz]) => pool.find(x => x.hz === hz));
+  if (!picked.length) return { name: st.title, lines: ['Nothing due today 🎉'] };
+  const kinds = ['meaning', 'sound', 'hear'];
+  let queue = picked.map((it, i) => ({ it, kind: kinds[i % 3] })), firstRight = 0, k = 0;
+  const tries = new Map(), missed = [];
+  while (queue.length) {
+    const q = queue.shift(), it = q.it;
+    const n = (tries.get(it) || 0) + 1; tries.set(it, n);
+    const c = card(st.title, n > 1 ? '🔁 This one came back — do you remember it now?' : (st.intro || 'Words from before — the ones you are about to forget. No peeking!'));
+    c.append(h('div', { class: 'counter' }, n > 1 ? 'again' : `${++k} / ${picked.length}`));
+    const sameLen = pool.filter(x => x.hz !== it.hz && x.m !== it.m && x.hz.length === it.hz.length);
+    const reveal = () => { Voice.speak(it.hz); return h('div', { class: 'reveal' }, h('span', { class: 'bigish' }, it.hz), ` ${it.p} · ${it.m}`); };
+    let r, label;
+    if (q.kind === 'meaning') {
+      c.append(h('div', { class: 'muted center' }, 'What does it mean?'), h('div', { class: 'bigchar' + (it.hz.length > 2 ? ' long' : '') }, it.hz));
+      const opts = shuffle([it, ...shuffle(pool.filter(x => x.hz !== it.hz && x.m !== it.m)).slice(0, 3)]);
+      r = await askChoice(c, opts.map(o => o.m), opts.indexOf(it), { grid: true, onReveal: reveal });
+      label = k2 => opts[k2].m;
+    } else if (q.kind === 'sound') {
+      c.append(h('div', { class: 'muted center' }, 'How do you say it? Watch the tones!'), h('div', { class: 'bigchar' + (it.hz.length > 2 ? ' long' : '') }, it.hz));
+      const opts = shuffle([it.p, ...Pinyin.choices(it.p, 'm', pool.filter(x => x !== it).map(x => x.p))]);
+      r = await askChoice(c, opts, opts.indexOf(it.p), { grid: true, onReveal: reveal });
+      label = k2 => opts[k2];
+    } else {
+      c.append(h('div', { class: 'muted center' }, 'Listen. Which word is it?'),
+        h('div', { class: 'actions center' }, h('button', { class: 'btn primary big', onclick: () => Voice.speak(it.hz) }, '🔊 Play')));
+      Voice.speak(it.hz);
+      const opts = shuffle([it, ...shuffle(sameLen.length >= 3 ? sameLen : pool.filter(x => x.hz !== it.hz)).slice(0, 3)]);
+      r = await askChoice(c, opts.map(o => h('span', { class: 'zhchoice' }, o.hz)), opts.indexOf(it), { grid: true, onReveal: reveal });
+      label = k2 => opts[k2].hz;
+    }
+    if (n === 1) {
+      Memory.record(it.hz, r.correct);
+      if (r.correct) firstRight++;
+      else missed.push(`${it.hz}[${q.kind}](${r.idk ? '?' : 'picked ' + label(r.chosen)})`);
+    }
+    if (!r.correct && n < 3) queue.splice(Math.min(queue.length, 2), 0, { it, kind: 'meaning' });
   }
   return {
-    name: st.title, score: [right, items.length],
-    lines: ['(score = knew the meaning from characters only)', ...(st.review ? [] : ['Said: ' + said.join(' ')]), 'Missed: ' + (missed.join(' ') || '-')],
+    name: st.title, score: [firstRight, picked.length],
+    lines: ['(score = right on the first try; words were picked by his word memory: due today, misses first)',
+      `Asked: ${picked.map(x => x.hz).join(' ')}`, 'Missed: ' + (missed.join(' ') || '-')],
   };
 };
 
@@ -833,8 +915,8 @@ STEPS['paper-writing'] = async (st) => {
       w.animateCharacter();
     } else { box.textContent = hz; box.classList.add('static'); }
   }
-  // Button unlocks after enough time to actually write (about 15 seconds per character).
-  const minMs = st.chars.length * 15000, t0 = Date.now();
+  // Button unlocks after enough time to actually write (about 25 seconds per character: 5 neat copies).
+  const minMs = st.chars.length * 25000, t0 = Date.now();
   const done = h('button', { class: 'btn primary big', disabled: true }, `✅ I wrote each one ${times} times`);
   const note = h('div', { class: 'muted' }, 'Take your time — write neatly.');
   c.append(h('div', { class: 'actions' }, done), note);
@@ -842,6 +924,47 @@ STEPS['paper-writing'] = async (st) => {
   await new Promise(res => done.onclick = res);
   const mins = ((Date.now() - t0) / 60000).toFixed(1);
   return { name: 'Paper writing', lines: [`${st.chars.map(x => x[0]).join(' ')} ×${times} — confirmed done after ${mins} min`] };
+};
+
+// ---------- write from memory (end of lesson): pinyin + meaning shown → he writes it on paper → checks himself ----------
+// chars: [[hz, pinyin, meaning]]. Characters he misses are saved (haima.writeMiss) and added to the next lesson's
+// write-from-memory (up to 3 extra) until he gets them.
+STEPS['write-recall'] = async (st) => {
+  const carried = Store.get('writeMiss', []).filter(([hz]) => !st.chars.some(c => c[0] === hz)).slice(0, 3);
+  const list = [...st.chars.map(c => [...c, false]), ...carried.map(c => [...c.slice(0, 3), true])];
+  const ok = await loadHanziWriter();
+  const got = [], missed = [], again = [];
+  for (let i = 0; i < list.length; i++) {
+    const [hz, p, m, old] = list[i];
+    const c = card(st.title || '✏️ Write from memory',
+      'Get your paper. <b>Don\'t look back!</b> Write the character from memory, then click <b>Show me</b> to check.');
+    c.append(counter(i, list.length), old && h('div', { class: 'muted center' }, '🔁 You missed this one last time'),
+      h('div', { class: 'prompt' }, h('div', { class: 'py big' }, p, ' ', speakBtns(hz, { slow: false })), h('div', { class: 'en big' }, m)));
+    const show = h('button', { class: 'btn primary big', disabled: true }, '👀 Show me');
+    const area = h('div');
+    c.append(h('div', { class: 'actions center' }, show), area);
+    setTimeout(() => { show.disabled = false; }, 5000);   // time to actually write it first
+    await new Promise(res => show.onclick = res);
+    show.parentNode.remove();
+    const box = h('div', { class: 'tianzige' });
+    area.append(box);
+    if (ok) HanziWriter.create(box, hz, { width: 150, height: 150, padding: 8, strokeAnimationSpeed: 1.2, delayBetweenStrokes: 120, showOutline: true,
+      onLoadCharDataError: () => { box.textContent = hz; box.classList.add('static'); } }).animateCharacter();
+    else { box.textContent = hz; box.classList.add('static'); }
+    const right = await new Promise(res => area.append(h('div', { class: 'actions center' },
+      h('button', { class: 'btn', onclick: () => res(false) }, '❌ I missed it'),
+      h('button', { class: 'btn primary big', onclick: () => res(true) }, '✅ I got it right'))));
+    (right ? got : missed).push(hz);
+    if (old) again.push(`${hz}${right ? '✅' : '❌'}`);
+  }
+  // Remember misses for next time; drop the ones he now got.
+  const keep = Store.get('writeMiss', []).filter(([hz]) => !got.includes(hz) && !missed.includes(hz));
+  Store.set('writeMiss', [...keep, ...list.filter(([hz]) => missed.includes(hz)).map(([hz, p, m]) => [hz, p, m])]);
+  return {
+    name: st.title || '✏️ Write from memory', score: [got.length, list.length],
+    lines: ['(score = he says he wrote it right from memory — check his paper)', 'Got: ' + (got.join(' ') || '-'),
+      'Missed: ' + (missed.join(' ') || '-'), ...(again.length ? ['From last time: ' + again.join(' ')] : [])],
+  };
 };
 
 // ---------- meet the characters: how each character is built, before he practices or writes it ----------
@@ -926,24 +1049,29 @@ STEPS['char-study'] = async (st) => {
     await new Promise(res => next.onclick = res);
   }
   // Spot it: sound + meaning given; pick the character from look-alikes (no pinyin on the choices).
-  let right = 0; const missed = [];
-  const order = shuffle(cards);
-  for (let i = 0; i < order.length; i++) {
-    const cd = order[i];
-    const c = card(st.spotOnly ? st.title : '🔍 Spot it', 'Look closely — the other choices look similar! Which character is it?');
-    c.append(counter(i, order.length), h('div', { class: 'prompt' }, h('div', { class: 'py big' }, cd.py, ' ', speakBtns(cd.hz, { slow: false })), h('div', { class: 'en big' }, cd.en)));
+  // Missed characters come back once more at the end of the round.
+  let right = 0, k = 0; const missed = [], seen = new Map();
+  const queue = shuffle(cards);
+  while (queue.length) {
+    const cd = queue.shift();
+    const n = (seen.get(cd) || 0) + 1; seen.set(cd, n);
+    const c = card(st.spotOnly ? st.title : '🔍 Spot it', n > 1 ? '🔁 This one came back — look at the parts!' : 'Look closely — the other choices look similar! Which character is it?');
+    c.append(h('div', { class: 'counter' }, n > 1 ? 'again' : `${++k} / ${cards.length}`), h('div', { class: 'prompt' }, h('div', { class: 'py big' }, cd.py, ' ', speakBtns(cd.hz, { slow: false })), h('div', { class: 'en big' }, cd.en)));
     Voice.speak(cd.hz);
     const opts = shuffle([cd.hz, ...cd.looks]);
     const r = await askChoice(c, opts.map(o => h('span', { class: 'zhchoice' }, o)), opts.indexOf(cd.hz), {
       grid: true,
       onReveal: () => h('div', { class: 'reveal' }, h('span', { class: 'bigish' }, cd.hz), ' ', cd.story),
     });
-    if (r.correct) right++;
-    else missed.push(r.idk ? `${cd.hz}(?)` : `${cd.hz}(picked ${opts[r.chosen]})`);
+    if (n === 1) {
+      if (r.correct) right++;
+      else missed.push(r.idk ? `${cd.hz}(?)` : `${cd.hz}(picked ${opts[r.chosen]})`);
+    }
+    if (!r.correct && n < 2) queue.push(cd);
   }
   return {
     name: st.title, score: [right, cards.length],
-    lines: ['(score = found the character among look-alikes right after studying it)', `Studied: ${cards.map(x => x.hz).join(' ')}`, 'Missed: ' + (missed.join(' ') || '-')],
+    lines: [st.spotOnly ? '(score = found the character among look-alikes, first try; misses came back once)' : '(score = found the character among look-alikes right after studying it)', `Studied: ${cards.map(x => x.hz).join(' ')}`, 'Missed: ' + (missed.join(' ') || '-')],
   };
 };
 
